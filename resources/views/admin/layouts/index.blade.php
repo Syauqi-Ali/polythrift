@@ -1,0 +1,298 @@
+<!doctype html>
+
+<html lang="id" class="layout-compact dark-style layout-menu-fixed layout-navbar-fixed" dir="ltr"
+  data-theme="theme-default" data-template="vertical-menu-template-no-customizer">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+  @hasSection('title')
+    <title>{{ $__env->yieldContent('title') }} &bullet; {{ config('app.name') }}</title>
+  @else
+    <title>{{ config('app.name') }}</title>
+  @endif
+
+  <meta name="description" content="" />
+
+  <meta name="application-name" content="&nbsp;" />
+  <meta name="msapplication-TileColor" content="#FFFFFF" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&ampdisplay=swap"
+    rel="stylesheet" />
+
+
+  <link rel="stylesheet" href="{{ asset('additional-assets/datatables/datatables.min.css') }}">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="{{ asset('template-assets/admin/assets/vendor/fonts/fontawesome.css') }}" />
+  <link rel="stylesheet" href="{{ asset('template-assets/admin/assets/vendor/fonts/tabler-icons.css') }}" />
+  <link rel="stylesheet" href="{{ asset('template-assets/admin/assets/vendor/fonts/flag-icons.css') }}" />
+
+  <!-- Core CSS -->
+  <script>
+    (function() {
+      const themes = {
+        light: {
+          core: @json(asset('template-assets/admin/assets/vendor/css/rtl/core.css')),
+          theme: @json(asset('template-assets/admin/assets/vendor/css/rtl/theme-bordered.css'))
+        },
+        dark: {
+          core: @json(asset('template-assets/admin/assets/vendor/css/rtl/core-dark.css')),
+          theme: @json(asset('template-assets/admin/assets/vendor/css/rtl/theme-bordered-dark.css'))
+        }
+      };
+
+      let selectedTheme = 'light';
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        selectedTheme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (error) {
+        selectedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      document.write(
+        '<link rel="stylesheet" id="stylesheet-core" href="' + themes[selectedTheme].core + '">' +
+        '<link rel="stylesheet" id="stylesheet-theme" href="' + themes[selectedTheme].theme + '">'
+      );
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ asset('template-assets/admin/assets/css/demo.css') }}" />
+
+  <!-- Vendors CSS -->
+  <link rel="stylesheet" href="{{ asset('template-assets/admin/assets/vendor/libs/node-waves/node-waves.css') }}" />
+  <link rel="stylesheet"
+    href="{{ asset('template-assets/admin/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+  <link rel="stylesheet" href="{{ asset('template-assets/admin/assets/vendor/libs/typeahead-js/typeahead.css') }}" />
+
+  <link href="{{ asset('additional-assets/summernote-0.8.20/summernote-lite.css') }}" rel="stylesheet" />
+
+  <style>
+    .menu-item.active {
+      background-color: #0000;
+    }
+
+    .dt-info {
+      margin-left: 10%;
+    }
+
+    div.dt-container div.dt-paging {
+      margin: 0;
+      margin-right: 10%;
+      margin-left: -10%;
+    }
+
+    /* Pagination global untuk Laravel dan DataTable */
+    .pagination,
+    div.dt-container nav {
+      margin: 0;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .pagination .page-link,
+    div.dt-container .dt-paging-button {
+      min-width: 38px;
+      min-height: 38px;
+      border: 1px solid #dbdade !important;
+      border-radius: 0.375rem !important;
+      color: #7367f0;
+      background: #fff;
+      text-align: center;
+      line-height: 38px;
+      padding: 0 0.65rem;
+    }
+
+    .pagination .page-item.active .page-link,
+    div.dt-container .dt-paging-button.current {
+      border-color: #7367f0 !important;
+      background: #7367f0 !important;
+      color: #fff !important;
+    }
+
+    .pagination .page-item.disabled .page-link,
+    div.dt-container .dt-paging-button.disabled {
+      border-color: #dbdade !important;
+      background: #f4f4f4 !important;
+      color: #b4b2bb !important;
+      cursor: default;
+    }
+
+    @media (max-width: 576px) {
+      .pagination {
+        justify-content: center;
+      }
+
+      div.dt-container div.dt-paging {
+        margin: 0;
+      }
+
+      .pagination .page-link,
+      div.dt-container .dt-paging-button {
+        min-width: 34px;
+        min-height: 34px;
+        line-height: 34px;
+      }
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+
+    input[type="date"]::before {
+      position: absolute;
+      color: lightgray;
+      content: attr(placeholder);
+      margin-right: 122px;
+    }
+
+    input[type="date"]:valid::before,
+    input[type="date"]:focus::before {
+      content: "" !important;
+      display: none;
+    }
+
+    input[type="date"]:invalid {
+      color: transparent !important;
+    }
+  </style>
+
+  <!-- Page CSS -->
+  @stack('link')
+  @yield('link')
+
+  <!-- Helpers -->
+  <script src="{{ asset('template-assets/admin/assets/vendor/js/helpers.js') }}"></script>
+  <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+  <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+  <script src="{{ asset('template-assets/admin/assets/js/config.js') }}"></script>
+
+  @stack('style')
+  @yield('style')
+</head>
+
+<body>
+  <!-- Layout wrapper -->
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      @include('admin.layouts.partials.sidebar')
+
+      <!-- Layout container -->
+      <div class="layout-page">
+        @include('admin.layouts.partials.navbar')
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <!-- Content -->
+
+          <div class="container-fluid flex-grow-1 container-p-y">
+            @yield('content')
+          </div>
+          <!-- / Content -->
+
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-fluid">
+              <div
+                class="footer-container d-flex align-items-center justify-content-between py-2 flex-md-row flex-column">
+                <div>
+                  ©
+                  <script>
+                    document.write(new Date().getFullYear());
+                  </script>
+                  made by
+                  <a href="{{ url('/') }}" target="_blank" class="footer-link text-primary fw-medium">Poliwangi
+                    Kelompok gatau</a>
+                </div>
+              </div>
+            </div>
+          </footer>
+          <!-- / Footer -->
+
+          <div class="content-backdrop fade"></div>
+        </div>
+        <!-- Content wrapper -->
+      </div>
+      <!-- / Layout page -->
+    </div>
+
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+
+    <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+    <div class="drag-target"></div>
+  </div>
+  <!-- / Layout wrapper -->
+
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/jquery/jquery.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/popper/popper.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/js/bootstrap.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/node-waves/node-waves.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/hammer/hammer.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/i18n/i18n.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/typeahead-js/typeahead.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/vendor/js/menu.js') }}"></script>
+  <!-- endbuild -->
+
+  <!-- Vendors JS -->
+  <script src="{{ asset('additional-assets/sweetalert2-11.12.0/sweetalert2.all.js') }}"></script>
+
+  <!-- Main JS -->
+  <script src="{{ asset('template-assets/admin/assets/js/main.js') }}"></script>
+
+  <!-- Page JS -->
+  <script src="{{ asset('template-assets/admin/assets/vendor/libs/apex-charts/apexcharts.js') }}"></script>
+  <script src="{{ asset('template-assets/admin/assets/js/app-ecommerce-dashboard.js') }}"></script>
+
+  @stack('scripts')
+  @yield('scripts')
+
+  <!-- Vendors JS -->
+  @include('components.sweetalert')
+
+  <script>
+    function confirmDeletion(callback) {
+      Swal.fire({
+        title: "Apa kamu yakin?",
+        text: "Anda tidak akan dapat mengembalikan ini!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Ya, Hapus"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          callback();
+        }
+      });
+    }
+  </script>
+  @yield('js')
+  @stack('js')
+</body>
+
+</html>

@@ -3,37 +3,36 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 
-class UserSeeder extends Seeder
-{
+class UserSeeder extends Seeder {
     /**
      * Run the database seeds.
      */
-    public function run(): void
-    {
-        $adminRole = Role::firstOrCreate(['name' => 'admin']);
-        $storeRole = Role::firstOrCreate(['name' => 'store']);
-        $customerRole = Role::firstOrCreate(['name' => 'customer']);
-
-        $admin = User::factory()->create([
+    public function run(): void {
+        User::factory()->withRole('admin')->create([
             'name' => 'Super Admin',
             'email' => 'admin@gmail.com',
-        ])->assignRole($adminRole);
+        ]);
 
-        $store = User::factory()->create([
-            'name' => 'Store',
-            'email' => 'store@gmail.com',
-        ])->assignRole($storeRole);
+        User::factory(1)->withRole('admin')->create();
+        User::factory(10)->withRole('user')->create();
 
-        $customer = User::factory()->create([
-            'name' => 'Customer',
-            'email' => 'customer@gmail.com',
-        ])->assignRole($customerRole);
+        User::factory()->withRole('user')->create([
+            'name' => 'Toko Ajaib',
+            'email' => 'shop1@gmail.com',
+        ]);
 
-        User::factory(9)->create()->each(function ($user) use ($customerRole) {
-            $user->assignRole($customerRole);
-        });
+        $teamAccount = [
+            [
+                'username' => 'Syauqi Ali',
+                'name' => 'Ahmad Syauqi Ali Syahbana',
+                'email' => 'sauqi@gmail.com'
+            ]
+        ];
+        foreach ($teamAccount as $account) {
+            User::factory()->withRole('user')->create($account);
+        }
     }
 }
