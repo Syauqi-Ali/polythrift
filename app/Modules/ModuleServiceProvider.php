@@ -10,8 +10,8 @@ use ReflectionClass;
  * Basis provider modul (modular monolith, vertical slice). Setiap modul MEMILIKI file fiturnya
  * sendiri di dalam folder modul, dan provider inilah yang merakitnya:
  *
- *  - routes/{portal}.php       → dimuat otomatis; isinya wajib dibungkus PortalRoutes
- *                                 (middleware portal tetap terpusat, tak bisa terlupa)
+ *  - routes/*.php              → dimuat otomatis; setiap file route menetapkan middleware
+ *                                 yang sama dengan endpoint sebelum dipindahkan ke modul.
  *  - resources/views           → view('{alias}::...')
  *  - resources/views/livewire  → <livewire:{alias}::nama-komponen />
  *  - Http/Controllers, Services, Data, Actions → kelas PHP biasa (PSR-4 App\Modules\...)

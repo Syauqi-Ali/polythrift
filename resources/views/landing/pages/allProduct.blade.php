@@ -1,39 +1,25 @@
-@extends('layouts.home')
+@extends('landing.layouts.index')
 
-@section('title', 'Product')
+@section('title', 'Produk')
 
-@push('style')
-  <style>
-    .modal-content {
-      padding-top: 2.5rem;
-      padding-bottom: 2.5rem;
-      width: 50rem;
-      left: 50%;
-      transform: translate(-50%, 150%);
-    }
-
-    .modal-content .modal-header {
-      border: unset;
-    }
-  </style>
-@endpush
+@include('landing.pages.components.catalog-styles')
 
 @section('content')
-  <section class="product product-sidebar footer-padding">
+  @include('landing.pages.components.catalog-header')
+  <section class="catalog-page">
     <div class="container">
-      <div class="row g-5">
+      <div class="row g-4 align-items-start">
         @include('landing.pages.components.filter')
         <div class="col-lg-9">
+          <div class="catalog-toolbar">
+            <div>
+              <p class="catalog-label">KOLEKSI TERPILIH</p>
+              <h2>Produk preloved untukmu</h2>
+            </div>
+            <p class="catalog-result">Menampilkan <span id="total">0</span> produk</p>
+          </div>
           <div class="product-sidebar-section">
-            <div class="row g-5" id="product-container">
-              <div class="col-lg-12">
-                <div class="product-sorting-section" style="padding-bottom: unset; margin-bottom: unset">
-                  <div class="result">
-                    <p>Menampilkan <span id="total"></span> hasil
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div class="row g-4" id="product-container">
               @include('landing.pages.components.loader')
             </div>
           </div>
@@ -41,9 +27,6 @@
       </div>
     </div>
   </section>
-
-  <div class="d-none">
-  </div>
 
   @if (session('success'))
     <div class="alert alert-success">
