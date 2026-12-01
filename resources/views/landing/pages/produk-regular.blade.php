@@ -217,6 +217,8 @@
       };
 
       initPriceSlider();
+      page = 1;
+      loadPage();
 
       $('input:checkbox[name="categories[]"], input:checkbox[name="brands[]"], input:checkbox[name="colors[]"], input:checkbox[name="sizes[]"]')
         .on('change', updateFilters);

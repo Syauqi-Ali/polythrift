@@ -250,6 +250,8 @@
       }, 750);
 
       initPriceSlider();
+      page = 1;
+      loadPage();
 
       $('input:checkbox').on('change', updateFilters);
       searchInput.keyup(searchPage);

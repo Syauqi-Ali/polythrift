@@ -1,5 +1,6 @@
-<div class="col-lg-3 pt-5 h-100">
-  <div class="" style="top: 80px;" id="filter">
+<div class="col-lg-3 h-100">
+  <div id="filter">
+    <h3 class="filter-heading">Filter Produk</h3>
     <ul class="nav nav-pills justify-content-around sidebar gap-3 bg-body-secondary p-3" id="myTab" role="tablist"
       style="border-top-left-radius: 2rem; border-top-right-radius: 2rem;">
       <li class="nav-item" role="presentation">
@@ -122,48 +123,3 @@
     </div>
   </div>
 </div>
-
-@push('js')
-  <script>
-    $(document).ready(function() {
-      var $filter = $('#filter');
-      var stickyTop = $filter.offset().top;
-      var $footer = $('#footer'); // Ganti selector ini dengan selector footer yang tepat
-
-      $(window).on('scroll', function() {
-        if (!window.matchMedia("(max-width: 992px)").matches) {
-          var filterWidth = $filter.width();
-          var footerTop = $footer.offset().top;
-          requestAnimationFrame(function() {
-            var windowTop = $(window).scrollTop();
-            var filterHeight = $filter.outerHeight();
-
-            if (stickyTop < windowTop) {
-              var newTop = windowTop + filterHeight + 125; // Menghitung posisi top elemen
-
-              if (newTop < footerTop) {
-                $filter.css({
-                  position: 'fixed',
-                  top: '125px',
-                  width: filterWidth
-                });
-              } else {
-                $filter.css({
-                  position: 'absolute',
-                  top: footerTop - filterHeight - 50,
-                  width: filterWidth
-                });
-              }
-            } else {
-              $filter.css({
-                position: 'relative',
-                top: '',
-                width: ''
-              });
-            }
-          });
-        }
-      });
-    });
-  </script>
-@endpush

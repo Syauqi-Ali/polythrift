@@ -1,8 +1,8 @@
 @forelse ($products as $item)
   <div class="col-lg-4 col-sm-6" isProduct>
-    <div class="product-wrapper p-0" data-aos="fade-up">
+    <div class="product-wrapper catalog-product-card p-0" data-aos="fade-up">
       <div class="product-img">
-        <img src="{{ asset("storage/$item->thumbnail") }}" alt="product-img" class="object-fit-cover">
+        <img src="{{ asset("storage/$item->thumbnail") }}" alt="{{ $item->title }}" class="object-fit-cover" loading="lazy">
         <div class="product-cart-items">
           @auth
             @role('user')
@@ -34,20 +34,13 @@
       </div>
       <div class="product-info">
         <div class="product-description">
-          {{-- STORE --}}
-          <tr class="table-row ticket-row store-header"
-            style="border: 1px solid #e6d5d593; background-color: #ffffff; width:100%;">
-            <td class="table-wrapper wrapper-product" style="display: flex; align-items: center;">
-              <div class="form-check" style="display: flex; align-items: center; margin-left: 1rem;">
-                <i class="fa-solid fa-store" style="margin-left: -3rem; color: #215791; font-size: 1.75rem;"></i>
-                <a href="{{ route('store.profile', ['store' => $item->userStore->username]) }}"
-                  style="font-weight: bold; margin-left: 1rem; font-size: 1.55rem; color: gray;">{{ $item->userStore->name }}</a>
-              </div>
-            </td><br>
-          </tr>
-          <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
-            class="product-details">{{ $item->title }}
+          <a class="catalog-product-store"
+            href="{{ route('store.profile', ['store' => $item->userStore->username]) }}">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            {{ $item->userStore->name }}
           </a>
+          <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
+            class="product-details">{{ $item->title }}</a>
           <div class="price">
             <span class="new-price">Rp{{ number_format($item->price, 0, '', '.') }}</span>
           </div>
@@ -55,18 +48,22 @@
       </div>
       @auth
         @role('user')
-          <form action="{{ route('user.checkout.process') }}" method="post">
+          <form action="{{ route('user.checkout.process') }}" method="post" class="product-cart-btn">
             @csrf
-          @endrole
-        @endauth
-        <div class="product-cart-btn" style="bottom:0;">
-          <input type="hidden" value="{{ $item->id }}" name="product_id[]">
-          <button type="submit" class="product-btn">Beli sekarang</button>
-        </div>
-        @auth
-          @role('user')
+            <input type="hidden" value="{{ $item->id }}" name="product_id[]">
+            <button type="submit" class="product-btn">Beli sekarang</button>
           </form>
+        @else
+          <div class="product-cart-btn">
+            <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
+              class="product-btn">Lihat produk</a>
+          </div>
         @endrole
+      @else
+        <div class="product-cart-btn">
+          <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
+            class="product-btn">Lihat produk</a>
+        </div>
       @endauth
       <div id="shareModal-{{ $item->id }}" class="modal" style="display: none;">
         <div class="modal-content">
