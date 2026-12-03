@@ -6,11 +6,13 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-class DatabaseSeeder extends Seeder {
+class DatabaseSeeder extends Seeder
+{
     /**
      * Seed the application's database.
      */
-    public function run(): void {
+    public function run(): void
+    {
         $this->call([
             RoleSeeder::class,
             UserSeeder::class,
@@ -25,5 +27,9 @@ class DatabaseSeeder extends Seeder {
             ProductGallerySeeder::class,
             ProductCategoryPivotSeeder::class,
         ]);
+
+        if (app()->environment(['local', 'testing'])) {
+            $this->call(DemoMarketplaceSeeder::class);
+        }
     }
 }

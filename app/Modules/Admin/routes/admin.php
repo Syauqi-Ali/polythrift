@@ -14,7 +14,7 @@ use App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController;
 use App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController;
 
 Route::middleware('web')->group(function () {
-    Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
+    Route::prefix('admin')->middleware(['auth', 'role:admin|Super Admin'])->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::resource('about', AdminAboutUsController::class);
         Route::resource('brand', AdminBrandController::class);

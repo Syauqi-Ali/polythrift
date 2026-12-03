@@ -28,7 +28,7 @@ class AdminController extends Controller
      */
     public function index()
     {
-        $countproduct = Product::count();
+        $countproduct = Product::where('status', 'active')->count();
         $countseller = UserStore::count();
         $countuser = User::count();
 
@@ -39,14 +39,14 @@ class AdminController extends Controller
         $currentDate = Carbon::now();
 
         $transactions = $this->_transactions
-            ->with(['order.product.userstore'])
+            ->with(['user', 'order.product.userstore'])
             ->latest()
             ->paginate(12);
 
-        $paidQuery = $this->_transactions
-            ->where('status', 'PAID');
+        $paidQuery = TransactionOrder::query()->where('status', 'PAID');
 
         $transactionTotal = (clone $paidQuery)->sum('total');
+        $transactionCount = (clone $paidQuery)->count();
 
         $completedPaidQuery = (clone $paidQuery)
             ->where('delivery_status', 'selesai');
@@ -61,33 +61,45 @@ class AdminController extends Controller
         $accountBalance = $netIncome - $withdrawalTotal;
 
         $lastOfMonth = $currentDate->copy()->endOfMonth();
+        $yearSales = (clone $completedPaidQuery)
+            ->whereBetween('created_at', [
+                $currentDate->copy()->startOfYear(),
+                $currentDate->copy()->endOfYear(),
+            ])
+            ->get(['created_at', 'total', 'biaya_admin']);
 
-        $rawDailySales = (clone $completedPaidQuery)
-            ->selectRaw('
-            DATE(created_at) as date,
-            SUM(total) as total,
-            SUM(biaya_admin) as biaya
-        ')
-            ->whereYear('created_at', $currentDate->year)
-            ->whereMonth('created_at', $currentDate->month)
-            ->groupByRaw('DATE(created_at)')
-            ->get()
-            ->keyBy('date');
+        $monthlySales = $yearSales
+            ->groupBy(fn ($transaction) => (int) $transaction->created_at->format('n'))
+            ->map(fn ($sales) => [
+                'total' => $sales->sum('total'),
+                'biaya' => $sales->sum('biaya_admin'),
+            ]);
+
+        $rawDailySales = $yearSales
+            ->filter(fn ($transaction) => $transaction->created_at->month === $currentDate->month)
+            ->groupBy(fn ($transaction) => $transaction->created_at->toDateString())
+            ->map(fn ($sales) => [
+                'total' => $sales->sum('total'),
+                'biaya' => $sales->sum('biaya_admin'),
+            ]);
 
         $dailySales = collect(range(1, (int) $lastOfMonth->format('d')))
             ->map(function ($day) use ($rawDailySales, $currentDate) {
                 $date = $currentDate->format('Y-m-')
                     . str_pad($day, 2, '0', STR_PAD_LEFT);
 
-                return (float) ($rawDailySales->get($date)?->biaya ?? 0);
+                return (float) ($rawDailySales->get($date)['biaya'] ?? 0);
             });
+
+        $dailyLabels = collect(range(1, (int) $lastOfMonth->format('d')))
+            ->map(fn ($day) => $currentDate->format('Y-m-').str_pad($day, 2, '0', STR_PAD_LEFT));
 
         $dailyGrossSales = collect(range(1, (int) $lastOfMonth->format('d')))
             ->map(function ($day) use ($rawDailySales, $currentDate) {
                 $date = $currentDate->format('Y-m-')
                     . str_pad($day, 2, '0', STR_PAD_LEFT);
 
-                return (float) ($rawDailySales->get($date)?->total ?? 0);
+                return (float) ($rawDailySales->get($date)['total'] ?? 0);
             });
 
         $months = collect(range(1, 12))->map(function ($month) use ($currentDate) {
@@ -95,23 +107,12 @@ class AdminController extends Controller
                 . str_pad($month, 2, '0', STR_PAD_LEFT);
         });
 
-        $monthlySales = (clone $completedPaidQuery)
-            ->selectRaw('
-            MONTH(created_at) as month,
-            SUM(total) as total,
-            SUM(biaya_admin) as biaya
-        ')
-            ->whereYear('created_at', $currentDate->year)
-            ->groupByRaw('MONTH(created_at)')
-            ->get()
-            ->keyBy(fn($row) => (int) $row->month);
-
         $monthlyNetIncome = collect(range(1, 12))->map(function ($month) use ($monthlySales) {
-            return (float) ($monthlySales->get($month)?->biaya ?? 0);
+            return (float) ($monthlySales->get($month)['biaya'] ?? 0);
         });
 
         $monthlyGrossSales = collect(range(1, 12))->map(function ($month) use ($monthlySales) {
-            return (float) ($monthlySales->get($month)?->total ?? 0);
+            return (float) ($monthlySales->get($month)['total'] ?? 0);
         });
 
         return view('admin.pages.index', compact(
@@ -121,6 +122,8 @@ class AdminController extends Controller
             'months',
             'transactions',
             'transactionTotal',
+            'transactionCount',
+            'dailyLabels',
             'netIncome',
             'monthlyNetIncome',
             'dailySales',

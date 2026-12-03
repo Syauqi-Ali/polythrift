@@ -11,16 +11,27 @@
         @if (auth()->check() &&
                 auth()->user()->getUserRoleInstance()->value !== 'admin' &&
                 !request()->routeIs(['register', 'login']) &&
-                !auth()->user()->store)
+                !auth()->user()->store &&
+                \Illuminate\Support\Facades\Route::has('user.cart'))
           @include('landing.layouts.partials.navbar.cart-links')
+        @endif
+        @if (auth()->check() &&
+                auth()->user()->getUserRoleInstance()->value !== 'admin' &&
+                !request()->routeIs(['register', 'login']) &&
+                !auth()->user()->store &&
+                \Illuminate\Support\Facades\Route::has('user.wishlist'))
           @include('landing.layouts.partials.navbar.wishlist-links')
         @endif
         @includeWhen(auth()->check() &&
                 auth()->user()->getUserRoleInstance()->value !== 'admin' &&
                 !auth()->user()->store &&
-                !request()->routeIs(['register', 'login']),
+                !request()->routeIs(['register', 'login']) &&
+                \Illuminate\Support\Facades\Route::has('user.notification.index'),
             'landing.layouts.partials.navbar.notify-links')
-        @includeWhen(auth()->check() && auth()->user()->store && !request()->routeIs(['register', 'login']),
+        @includeWhen(auth()->check() &&
+                auth()->user()->store &&
+                !request()->routeIs(['register', 'login']) &&
+                \Illuminate\Support\Facades\Route::has('seller.notification.index'),
             'landing.layouts.partials.navbar.notifyseller-links')
         @include('landing.layouts.partials.navbar.login-links')
       </div>
@@ -30,6 +41,9 @@
 
 @push('js')
   @role('user')
+    @if (\Illuminate\Support\Facades\Route::has('header.cart') &&
+            \Illuminate\Support\Facades\Route::has('header.notification') &&
+            \Illuminate\Support\Facades\Route::has('header.wishlist'))
     <script>
       const updatePartials = (() => {
         const ajaxRequest = (url, target) => {
@@ -73,6 +87,7 @@
       // }, 60_000);
       @endauth
     </script>
+    @endif
     <script>
       window.wishlist = null;
 

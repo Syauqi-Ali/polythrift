@@ -113,7 +113,7 @@ class ModularMonolithRoutesTest extends TestCase
 
         $adminRoute = $routes->getByName('admin.index');
         $this->assertNotNull($adminRoute);
-        $this->assertContains('role:admin', $adminRoute->middleware());
+        $this->assertContains('role:admin|Super Admin', $adminRoute->middleware());
 
         $userRoute = $routes->getByName('user.checkout');
         $this->assertNotNull($userRoute);

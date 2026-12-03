@@ -56,7 +56,9 @@
           <div class="mb-4 row">
             <div class="col-3">
               <div class="ratio ratio-1x1 flex-shrink-0 w-100">
-                <img src="{{ auth()->user()->getAvatar() }}" alt="{{ auth()->user()->name }}"
+                <img
+                  src="{{ auth()->user()->avatar ? asset('storage/' . auth()->user()->avatar) : asset('template-assets/front/assets/images/homepage-one/sallers-cover.png') }}"
+                  alt="{{ auth()->user()->name }}"
                   class="object-fit-cover rounded-circle" />
               </div>
             </div>
@@ -68,14 +70,14 @@
         @endif
 
         <div class="cart-btn">
-          @if (auth()->user()->store && !request()->routeIs('seller.home'))
-            <a href="{{ route('seller.home') }}" class="shop-btn view-btn"> Ke Dasbor Penjual</a>
-          @elseif(auth()->user()->store && request()->routeIs('seller.home'))
+          @if (auth()->user()->store && !request()->routeIs('store.dashboard'))
+            <a href="{{ route('store.dashboard') }}" class="shop-btn view-btn">Ke Dasbor Toko</a>
+          @elseif(auth()->user()->store && request()->routeIs('store.dashboard'))
             <a href="{{ route('store.profile', auth()->user()->store->username) }}" class="shop-btn view-btn">Ke
               Toko</a>
           @endif
           @if (!auth()->user()->store)
-            <a href="{{ route('user.userhome') }}" class="shop-btn view-btn">Ke Dasbor</a>
+            <a href="{{ route('dashboard') }}" class="shop-btn view-btn">Ke Marketplace</a>
           @endif
           <a href="#" class="shop-btn checkout-btn" id="logout-link">Keluar</a>
 

@@ -1,9 +1,14 @@
 <?php
 
 use App\Modules\Store\Http\Controllers\StoreProfileController;
+use App\Modules\Store\Http\Controllers\StoreDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('web')->group(function () {
+    Route::get('toko/dashboard', [StoreDashboardController::class, 'index'])
+        ->middleware(['auth', 'role:toko'])
+        ->name('store.dashboard');
+
     Route::get('stores', [StoreProfileController::class, 'showStore'])->name('store');
 
     Route::prefix('@{store:username}')->controller(StoreProfileController::class)->group(function () {

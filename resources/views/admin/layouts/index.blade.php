@@ -76,6 +76,216 @@
   <link href="{{ asset('additional-assets/summernote-0.8.20/summernote-lite.css') }}" rel="stylesheet" />
 
   <style>
+    body.poly-admin {
+      --bs-primary: #1c3879;
+      --bs-primary-rgb: 28, 56, 121;
+      --bs-body-bg: #fbfaf7;
+      --bs-body-color: #242a36;
+      --bs-border-color: #ece8df;
+      background: #fbfaf7 !important;
+      color: #242a36 !important;
+    }
+
+    body.poly-admin .layout-page,
+    body.poly-admin .content-wrapper {
+      background: #fbfaf7 !important;
+      color: #242a36;
+    }
+
+    body.poly-admin .layout-menu {
+      border-right: 1px solid #ece8df;
+      background: #fff !important;
+    }
+
+    body.poly-admin .app-brand {
+      border-bottom: 1px solid #f3f0e8;
+    }
+
+    body.poly-admin .menu-header-text {
+      color: #b68b43 !important;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    body.poly-admin .menu-item .menu-link {
+      border-radius: .65rem;
+      color: #687080 !important;
+      transition: background-color .18s ease, color .18s ease;
+    }
+
+    body.poly-admin .menu-item .menu-link .menu-icon {
+      color: #8d929c !important;
+    }
+
+    body.poly-admin .menu-item:not(.active) .menu-link:hover {
+      background: #f3f0e8 !important;
+      color: #1c3879 !important;
+    }
+
+    body.poly-admin .menu-item:not(.active) .menu-link:hover .menu-icon {
+      color: #b68b43 !important;
+    }
+
+    body.poly-admin .menu-item.active,
+    body.poly-admin .menu-item.active > .menu-link {
+      background: #1c3879 !important;
+      color: #fff !important;
+    }
+
+    body.poly-admin .menu-item.active > .menu-link {
+      box-shadow: 0 .35rem .85rem rgba(28, 56, 121, .18);
+    }
+
+    body.poly-admin .menu-item.active > .menu-link .menu-icon {
+      color: #fff !important;
+    }
+
+    body.poly-admin #layout-navbar,
+    body.poly-admin .content-footer {
+      border-color: #ece8df !important;
+      background: #fff !important;
+      color: #242a36;
+    }
+
+    body.poly-admin .card,
+    body.poly-admin .modal-content,
+    body.poly-admin .dropdown-menu {
+      border-color: #ece8df;
+      border-radius: .85rem;
+      background-color: #fff;
+      color: #242a36;
+      box-shadow: 0 .35rem 1.2rem rgba(35, 44, 64, .04);
+    }
+
+    body.poly-admin .card-header,
+    body.poly-admin .modal-header,
+    body.poly-admin .modal-footer {
+      border-color: #ece8df;
+      background-color: #fff;
+    }
+
+    body.poly-admin .card-header h1,
+    body.poly-admin .card-header h2,
+    body.poly-admin .card-header h3,
+    body.poly-admin .card-header h4,
+    body.poly-admin .card-header h5,
+    body.poly-admin .modal-title {
+      color: #1c3879;
+      font-weight: 700;
+    }
+
+    body.poly-admin .table {
+      --bs-table-color: #242a36;
+      --bs-table-border-color: #ece8df;
+      --bs-table-striped-bg: #fbfaf7;
+      --bs-table-hover-bg: #f3f0e8;
+      color: #242a36;
+    }
+
+    body.poly-admin .table thead,
+    body.poly-admin .table > :not(caption) > * > .table-light {
+      --bs-table-bg: #f3f0e8;
+      --bs-table-color: #1c3879;
+    }
+
+    body.poly-admin .nav-pills .nav-link {
+      border-radius: .5rem;
+      color: #1c3879;
+    }
+
+    body.poly-admin .nav-pills .nav-link.active {
+      background: #1c3879 !important;
+      color: #fff !important;
+      box-shadow: 0 .25rem .65rem rgba(28, 56, 121, .16);
+    }
+
+    body.poly-admin .nav-pills .nav-link:not(.active):hover {
+      background: #f3f0e8;
+      color: #b68b43;
+    }
+
+    body.poly-admin .btn-primary,
+    body.poly-admin .btn-primary:hover,
+    body.poly-admin .btn-primary:focus,
+    body.poly-admin .btn-primary:active {
+      --bs-btn-bg: #1c3879;
+      --bs-btn-border-color: #1c3879;
+      --bs-btn-hover-bg: #152b5e;
+      --bs-btn-hover-border-color: #152b5e;
+      --bs-btn-active-bg: #152b5e;
+      --bs-btn-active-border-color: #152b5e;
+      --bs-btn-focus-shadow-rgb: 28, 56, 121;
+    }
+
+    body.poly-admin .btn-outline-primary {
+      --bs-btn-color: #1c3879;
+      --bs-btn-border-color: #1c3879;
+      --bs-btn-hover-bg: #1c3879;
+      --bs-btn-hover-border-color: #1c3879;
+      --bs-btn-active-bg: #1c3879;
+      --bs-btn-active-border-color: #1c3879;
+      --bs-btn-focus-shadow-rgb: 28, 56, 121;
+    }
+
+    body.poly-admin .btn:not([class*="btn-outline"]):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info):not(.btn-light):not(.btn-secondary):not(.btn-dark):not(.btn-label-primary):not(.btn-label-info):not(.btn-label-warning),
+    body.poly-admin button[style*="7367f0"],
+    body.poly-admin a[style*="7367f0"] {
+      border-color: #1c3879 !important;
+      background-color: #1c3879 !important;
+      color: #fff !important;
+    }
+
+    body.poly-admin .btn:not([class*="btn-outline"]):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info):not(.btn-light):not(.btn-secondary):not(.btn-dark):not(.btn-label-primary):not(.btn-label-info):not(.btn-label-warning):hover,
+    body.poly-admin button[style*="7367f0"]:hover,
+    body.poly-admin a[style*="7367f0"]:hover {
+      border-color: #152b5e !important;
+      background-color: #152b5e !important;
+    }
+
+    body.poly-admin .text-primary,
+    body.poly-admin a:not(.btn) {
+      color: #1c3879;
+    }
+
+    body.poly-admin a:not(.btn):hover {
+      color: #b68b43;
+    }
+
+    body.poly-admin .form-control:focus,
+    body.poly-admin .form-select:focus {
+      border-color: #b68b43;
+      box-shadow: 0 0 0 .2rem rgba(182, 139, 67, .18);
+    }
+
+    body.poly-admin .pagination .page-link,
+    body.poly-admin div.dt-container .dt-paging-button {
+      border-color: #ece8df !important;
+      color: #1c3879 !important;
+    }
+
+    body.poly-admin .pagination .page-item.active .page-link,
+    body.poly-admin div.dt-container .dt-paging-button.current {
+      border-color: #1c3879 !important;
+      background: #1c3879 !important;
+      color: #fff !important;
+    }
+
+    body.poly-admin .pagination .page-item.disabled .page-link,
+    body.poly-admin div.dt-container .dt-paging-button.disabled {
+      border-color: #ece8df !important;
+      background: #f3f0e8 !important;
+      color: #8d929c !important;
+    }
+
+    body.poly-admin .dropdown-item:active {
+      background: #1c3879;
+    }
+
+    body.poly-admin .dropdown-item:hover {
+      background: #f3f0e8;
+      color: #1c3879;
+    }
+
     .menu-item.active {
       background-color: #0000;
     }
@@ -194,7 +404,7 @@
   @yield('style')
 </head>
 
-<body>
+<body class="{{ request()->routeIs('admin.*') ? 'poly-admin' : '' }} {{ request()->routeIs('admin.index') ? 'poly-admin-dashboard' : '' }}">
   <!-- Layout wrapper -->
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">

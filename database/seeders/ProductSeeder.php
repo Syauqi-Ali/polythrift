@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Product;
+use App\Models\User;
+use App\Models\UserStore;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -12,7 +14,9 @@ class ProductSeeder extends Seeder {
      * Run the database seeds.
      */
     public function run(): void {
-        //
+        $owner = User::where('email', 'shop1@gmail.com')->firstOrFail();
+        $store = UserStore::where('user_id', $owner->id)->firstOrFail();
+
         $listData = [
             [
                 "title" => "Hoodie BKLYN",
@@ -121,17 +125,24 @@ class ProductSeeder extends Seeder {
 
             if (Storage::disk('public')->put($destinationPath, file_get_contents($sourcePath))) {
 
-                Product::create([
-                    "user_id" => 2,
-                    "store_id" => 1,
-                    "brand_id" => $data["brand_id"],
-                    "title" => $data["title"],
-                    "thumbnail" => $destinationPath,
-                    "price" => $this->random_int_with_fixed_suffix(10_000, 1_500_000),
-                    "size" => "XL",
-                    "color" => $data["warna"],
-                    "description" => "Loading...",
+                $product = Product::firstOrNew([
+                    'store_id' => $store->id,
+                    'title' => $data['title'],
                 ]);
+                $product->fill([
+                    'user_id' => $owner->id,
+                    'brand_id' => $data['brand_id'],
+                    'thumbnail' => $destinationPath,
+                    'size' => 'XL',
+                    'color' => $data['warna'],
+                    'description' => 'Loading...',
+                ]);
+
+                if (! $product->exists) {
+                    $product->price = $this->random_int_with_fixed_suffix(10_000, 1_500_000);
+                }
+
+                $product->save();
             }
         }
     }

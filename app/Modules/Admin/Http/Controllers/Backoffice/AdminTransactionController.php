@@ -14,7 +14,7 @@ class AdminTransactionController extends Controller
     public function index(Request $request)
     {
         $transactions = TransactionOrder::query()
-            ->with(['user', 'userstore'])
+            ->with(['user', 'order.product.userstore'])
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->string('search')->trim();
 

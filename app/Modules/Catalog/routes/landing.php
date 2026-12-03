@@ -6,7 +6,7 @@ use App\Http\Controllers\RedirectUserController;
 use App\Modules\Catalog\Http\Controllers\LandingPageController;
 
 Route::middleware('web')->group(function () {
-    Route::get('/', [LandingPageController::class, 'index']);
+    Route::get('/', [LandingPageController::class, 'index'])->name('home');
     // Route::get('/home', RedirectUserController::class)->name('home');
     Route::get('brand', [LandingPageController::class, 'brand']);
     // Route::view('detail', 'landing.detail');

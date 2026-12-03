@@ -67,7 +67,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @mixin \Eloquent
  */
 class User extends Authenticatable implements MustVerifyEmail {
-    use HasApiTokens, HasFactory, HasRoles;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -113,7 +113,12 @@ class User extends Authenticatable implements MustVerifyEmail {
     public function getUserRoleInstance() {
         $roles = $this->getRoleNames();
         $roleName = !empty($roles) && isset($roles[0]) ? $roles[0] : null;
-        return $roleName ? UserLevelEnum::from($roleName) : UserLevelEnum::USER;
+
+        return match ($roleName) {
+            'admin', 'Super Admin' => UserLevelEnum::ADMIN,
+            'toko', 'seller', 'tenant' => UserLevelEnum::TOKO,
+            default => UserLevelEnum::USER,
+        };
     }
 
     /**

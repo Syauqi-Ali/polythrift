@@ -13,8 +13,8 @@ class AdminFeeSeeder extends Seeder
      */
     public function run(): void
     {
-        AdminFee::create([
-            "biaya_admin" => 1000
+        AdminFee::firstOrCreate([], [
+            'biaya_admin' => 1000,
         ]);
     }
 }

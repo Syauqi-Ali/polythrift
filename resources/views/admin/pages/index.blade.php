@@ -1,395 +1,476 @@
 @extends('admin.layouts.index')
 
+@section('title', 'Dashboard Admin')
+
 @section('style')
-    <link rel="stylesheet" href="template-assets/admin/assets/vendor/libs/apex-charts/apex-charts.css" />
+    <style>
+        body.poly-admin-dashboard {
+            --bs-primary: #1c3879;
+            --bs-primary-rgb: 28, 56, 121;
+            --bs-body-bg: #fbfaf7;
+            --bs-body-color: #242a36;
+            --bs-border-color: #ece8df;
+            background: #fbfaf7 !important;
+            color: #242a36 !important;
+        }
+
+        body.poly-admin-dashboard .layout-page,
+        body.poly-admin-dashboard .content-wrapper {
+            background: #fbfaf7 !important;
+            color: #242a36;
+        }
+
+        body.poly-admin-dashboard .layout-menu {
+            border-right: 1px solid #ece8df;
+            background: #fff !important;
+        }
+
+        body.poly-admin-dashboard .menu-header-text {
+            color: #b68b43 !important;
+        }
+
+        body.poly-admin-dashboard .menu-item .menu-link {
+            color: #687080 !important;
+        }
+
+        body.poly-admin-dashboard .menu-item:not(.active) .menu-link:hover {
+            background: #f3f0e8 !important;
+            color: #1c3879 !important;
+        }
+
+        body.poly-admin-dashboard .menu-item.active > .menu-link {
+            background: #1c3879 !important;
+            color: #fff !important;
+        }
+
+        body.poly-admin-dashboard .menu-item.active > .menu-link .menu-icon {
+            color: #fff !important;
+        }
+
+        body.poly-admin-dashboard #layout-navbar,
+        body.poly-admin-dashboard .content-footer {
+            border-color: #ece8df !important;
+            background: #fff !important;
+            color: #242a36;
+        }
+
+        body.poly-admin-dashboard .btn-primary {
+            --bs-btn-bg: #1c3879;
+            --bs-btn-border-color: #1c3879;
+            --bs-btn-hover-bg: #152b5e;
+            --bs-btn-hover-border-color: #152b5e;
+            --bs-btn-active-bg: #152b5e;
+            --bs-btn-active-border-color: #152b5e;
+            --bs-btn-focus-shadow-rgb: 28, 56, 121;
+        }
+
+        body.poly-admin-dashboard .btn-outline-primary {
+            --bs-btn-color: #1c3879;
+            --bs-btn-border-color: #1c3879;
+            --bs-btn-hover-bg: #1c3879;
+            --bs-btn-hover-border-color: #1c3879;
+            --bs-btn-active-bg: #1c3879;
+            --bs-btn-active-border-color: #1c3879;
+            --bs-btn-focus-shadow-rgb: 28, 56, 121;
+        }
+
+        body.poly-admin-dashboard .text-primary,
+        body.poly-admin-dashboard a:not(.btn) {
+            color: #1c3879;
+        }
+
+        body.poly-admin-dashboard a:not(.btn):hover {
+            color: #b68b43;
+        }
+
+        body.poly-admin-dashboard .form-control:focus {
+            border-color: #b68b43;
+            box-shadow: 0 0 0 .2rem rgba(182, 139, 67, .18);
+        }
+
+        body.poly-admin-dashboard .pagination .page-link {
+            border-color: #ece8df !important;
+            color: #1c3879 !important;
+        }
+
+        body.poly-admin-dashboard .pagination .page-item.active .page-link {
+            border-color: #1c3879 !important;
+            background: #1c3879 !important;
+            color: #fff !important;
+        }
+
+        .admin-dashboard {
+            --poly-blue: #1c3879;
+            --poly-gold: #b68b43;
+            --poly-ink: #242a36;
+            --poly-muted: #687080;
+            --poly-line: #ece8df;
+        }
+
+        .admin-dashboard .dashboard-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-dashboard .dashboard-kicker {
+            margin: 0 0 .35rem;
+            color: var(--poly-gold);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .admin-dashboard h1,
+        .admin-dashboard h2 {
+            color: var(--poly-blue);
+            font-weight: 700;
+        }
+
+        .admin-dashboard .dashboard-card {
+            height: 100%;
+            border: 1px solid var(--poly-line);
+            border-radius: .9rem;
+            background: #fff;
+            box-shadow: 0 .35rem 1.2rem rgba(35, 44, 64, .04);
+        }
+
+        .admin-dashboard .dashboard-card .card-body {
+            padding: 1.35rem;
+        }
+
+        .admin-dashboard .dashboard-stat-label {
+            margin: 0 0 .45rem;
+            color: var(--poly-muted);
+            font-size: .875rem;
+        }
+
+        .admin-dashboard .dashboard-stat-value {
+            margin: 0;
+            color: var(--poly-blue);
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .admin-dashboard .dashboard-icon {
+            display: grid;
+            width: 2.75rem;
+            height: 2.75rem;
+            flex: 0 0 2.75rem;
+            place-items: center;
+            border-radius: .75rem;
+            background: #f3f0e8;
+            color: var(--poly-gold);
+            font-size: 1.35rem;
+        }
+
+        .admin-dashboard .table thead th {
+            color: var(--poly-muted);
+            font-size: .75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .admin-dashboard .table thead {
+            background: #fbfaf7;
+        }
+
+        .admin-dashboard .table td {
+            vertical-align: middle;
+        }
+
+        .admin-dashboard .nav-pills .nav-link {
+            color: var(--poly-blue);
+        }
+
+        .admin-dashboard .nav-pills .nav-link.active {
+            background: var(--poly-blue);
+            color: #fff;
+        }
+
+        .admin-dashboard .nav-pills .nav-link:not(.active):hover {
+            background: #f3f0e8;
+            color: var(--poly-gold);
+        }
+
+        @media (max-width: 575.98px) {
+            .admin-dashboard .dashboard-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 @endsection
 
 @section('content')
-    <div class="row">
-        <div class="col-sm-6 col-lg-4 mb-4">
-            <div class="card card-border-shadow-primary">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-2 pb-1">
-                        <div class="avatar me-2">
-                            <span class="avatar-initial rounded bg-label-primary"><i class="ti ti-users"></i></span>
-                        </div>
-                        <h4 class="ms-1 mb-0">{{ $countuser }}</h4>
-                        <p class="ms-3 mb-0">Pengguna</p>
-                    </div>
-                </div>
+    <main class="admin-dashboard">
+        <header class="dashboard-heading">
+            <div>
+                <p class="dashboard-kicker">PolyThrift · Admin</p>
+                <h1 class="h3 mb-1">Ringkasan platform</h1>
+                <p class="text-muted mb-0">Pantau toko, produk aktif, transaksi, dan pendapatan komisi.</p>
             </div>
-        </div>
-        <div class="col-sm-6 col-lg-4 mb-4">
-            <div class="card card-border-shadow-primary">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-2 pb-1">
-                        <div class="avatar me-2">
-                            <span class="avatar-initial rounded bg-label-primary">
-                                <i class='ti ti-box'></i></span>
-                        </div>
-                        <h4 class="ms-1 mb-0">{{ $countproduct }}</h4>
-                        <p class="ms-3 mb-0">Produk</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-lg-4 mb-4">
-            <div class="card card-border-shadow-primary">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-2 pb-1">
-                        <div class="avatar me-2">
-                            <span class="avatar-initial rounded bg-label-primary"><i
-                                    class="fa-regular fa-money-bill-1"></i></span>
-                        </div>
-                        <h4 class="ms-1 mb-0">{{ $accountBalance ?? 0 }}</h4>
-                        <p class="ms-3 mb-0">Saldo Admin</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-lg-4 mb-4">
-            <div class="card card-border-shadow-primary">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-2 pb-1">
-                        <div class="avatar me-2">
-                            <span class="avatar-initial rounded bg-label-primary"><i class='fas fa-store'></i></span>
-                        </div>
-                        <h4 class="ms-1 mb-0">{{ $countseller }}</h4>
-                        <p class="ms-3 mb-0">Seller</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-lg-4 mb-4">
-            <div class="card card-border-shadow-primary">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-2 pb-1 ms-0 me-0">
-                        <div class="avatar me-2">
-                            <span class="avatar-initial rounded bg-label-primary"><i
-                                    class="fa-regular fa-credit-card"></i></span>
-                        </div>
-                        <h4 class="ms-1 mb-0">{{ $biayaAdmin ?? 0 }}</h4>
-                        <div>
-                            <p class="ms-3 mb-0">Biaya Admin</p>
-                            <button type="button" class="btn btn-primary btn-sm ms-3" data-bs-toggle="modal"
-                                data-bs-target="#basicModal">Atur Biaya
-                                Admin</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {{-- modal biaya admin --}}
-        <div class="modal fade" id="basicModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel1">Atur Biaya Admin</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    @foreach ($biaya as $adminfee)
+            <a href="{{ route('admin.store.index') }}" class="btn btn-outline-primary">
+                <i class="ti ti-building-store me-1"></i> Kelola toko
+            </a>
+        </header>
 
-                    <form action="{{ route('admin.adminfee.update', $adminfee->id) }}" method="POST">
+        <section class="row g-3 mb-4" aria-label="Statistik platform">
+            <div class="col-6 col-xl-2">
+                <article class="card dashboard-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <span class="dashboard-icon"><i class="ti ti-building-store"></i></span>
+                        <div>
+                            <p class="dashboard-stat-label">Total toko</p>
+                            <p class="dashboard-stat-value">{{ number_format($countseller, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-6 col-xl-2">
+                <article class="card dashboard-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <span class="dashboard-icon"><i class="ti ti-shirt"></i></span>
+                        <div>
+                            <p class="dashboard-stat-label">Produk aktif</p>
+                            <p class="dashboard-stat-value">{{ number_format($countproduct, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-6 col-xl-2">
+                <article class="card dashboard-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <span class="dashboard-icon"><i class="ti ti-receipt"></i></span>
+                        <div>
+                            <p class="dashboard-stat-label">Transaksi dibayar</p>
+                            <p class="dashboard-stat-value">{{ number_format($transactionCount, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-6 col-xl-2">
+                <article class="card dashboard-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <span class="dashboard-icon"><i class="ti ti-cash"></i></span>
+                        <div>
+                            <p class="dashboard-stat-label">GMV dibayar</p>
+                            <p class="dashboard-stat-value">Rp{{ number_format($transactionTotal, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-6 col-xl-2">
+                <article class="card dashboard-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <span class="dashboard-icon"><i class="ti ti-chart-arrows-vertical"></i></span>
+                        <div>
+                            <p class="dashboard-stat-label">Komisi terealisasi</p>
+                            <p class="dashboard-stat-value">Rp{{ number_format($netIncome, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-6 col-xl-2">
+                <article class="card dashboard-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <span class="dashboard-icon"><i class="ti ti-users"></i></span>
+                        <div>
+                            <p class="dashboard-stat-label">Total pengguna</p>
+                            <p class="dashboard-stat-value">{{ number_format($countuser, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="card dashboard-card mb-4">
+            <div class="card-body p-3 p-md-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                    <div>
+                        <p class="dashboard-kicker">Performa transaksi selesai</p>
+                        <h2 class="h5 mb-0">GMV dan komisi platform</h2>
+                    </div>
+                    <ul class="nav nav-pills" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" type="button" data-bs-toggle="tab"
+                                data-bs-target="#daily-income" role="tab">Harian</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-bs-toggle="tab"
+                                data-bs-target="#monthly-income" role="tab">Bulanan</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="daily-income" role="tabpanel">
+                        <canvas id="penjualan-harian" height="220" aria-label="Grafik harian GMV dan komisi"></canvas>
+                    </div>
+                    <div class="tab-pane fade" id="monthly-income" role="tabpanel">
+                        <canvas id="penjualan-bulanan" height="220" aria-label="Grafik bulanan GMV dan komisi"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card dashboard-card">
+            <div class="card-body p-3 p-md-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <p class="dashboard-kicker">Laporan global</p>
+                        <h2 class="h5 mb-0">Transaksi terbaru</h2>
+                    </div>
+                    <a href="{{ route('admin.transaction.index') }}" class="btn btn-sm btn-outline-primary">
+                        Lihat riwayat
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Referensi</th>
+                                <th>Pembeli</th>
+                                <th>Status pembayaran</th>
+                                <th>Status pesanan</th>
+                                <th>Total</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($transactions as $transaction)
+                                <tr>
+                                    <td>{{ $transaction->reference_id }}</td>
+                                    <td>{{ $transaction->user?->name ?? 'Pembeli' }}</td>
+                                    <td>{{ $transaction->status }}</td>
+                                    <td>{{ ucfirst($transaction->delivery_status) }}</td>
+                                    <td>Rp{{ number_format($transaction->total, 0, ',', '.') }}</td>
+                                    <td>{{ $transaction->created_at?->format('d M Y') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="py-4 text-center text-muted">
+                                        Belum ada transaksi.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3">{{ $transactions->links() }}</div>
+            </div>
+        </section>
+
+        <section class="mt-4">
+            <div class="card dashboard-card">
+                <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                        <p class="dashboard-kicker">Pengaturan platform</p>
+                        <h2 class="h6 mb-1">Biaya admin saat ini</h2>
+                        <p class="text-muted mb-0">Rp{{ number_format($biayaAdmin, 0, ',', '.') }} per transaksi</p>
+                    </div>
+                    @if ($biaya->isNotEmpty())
+                        <button class="btn btn-primary" type="button" data-bs-toggle="modal"
+                            data-bs-target="#admin-fee-modal">Atur biaya</button>
+                    @endif
+                </div>
+            </div>
+        </section>
+
+        @if ($biaya->isNotEmpty())
+            @php($adminfee = $biaya->first())
+            <div class="modal fade" id="admin-fee-modal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <form class="modal-content" action="{{ route('admin.adminfee.update', $adminfee->id) }}"
+                        method="POST">
                         @csrf
                         @method('PUT')
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5">Atur biaya admin</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
                         <div class="modal-body">
-                            <div class="row">
-                                <div class="col mb-4">
-                                    <label for="nameBasic" class="form-label">Biaya Admin</label>
-                                    <input type="number" name="biaya_admin" id="nameBasic" class="form-control @error('biaya_admin') is-invalid @enderror"
-                                        placeholder="Masukkan Biaya Admin" value="{{ $adminfee->biaya_admin }}">
-
-                                    @error('biaya_admin')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
-                            </div>
+                            <label for="biaya-admin" class="form-label">Biaya per transaksi (Rp)</label>
+                            <input id="biaya-admin" type="number" min="0" name="biaya_admin"
+                                class="form-control @error('biaya_admin') is-invalid @enderror"
+                                value="{{ old('biaya_admin', $adminfee->biaya_admin) }}" required>
+                            @error('biaya_admin')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Tutup</button>
+                            <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
                             <button type="submit" class="btn btn-primary">Simpan</button>
                         </div>
                     </form>
-                    @endforeach
                 </div>
             </div>
-        </div>
-    </div>
-    {{-- end modal biaya admin --}}
-    <div class="col-12 col-xl-8 mb-4 col-xl-12">
-        <div class="card">
-            <div class="card-body p-0">
-                <div class="row row-bordered g-0">
-                    <div class="col-md-12 position-relative p-4">
-                        <div class="d-flex justify-content-between me-5">
-                            <h5>Data Penghasilan</h5>
-                            <ul class="ms-auto nav nav-pills d-none d-md-flex me-3" id="incomeData" role="tablist">
-                                <li class="nav-item">
-                                    <button class="nav-link active" type="button" id="daily-income-tab"
-                                        data-bs-toggle="tab" data-bs-target="#daily-income" type="button"
-                                        role="tab" aria-controls="daily-income" aria-selected="true">Harian</button>
-                                </li>
-                                <li class="nav-item">
-                                    <button class="nav-link" type="button" id="monthly-income-tab" data-bs-toggle="tab"
-                                        data-bs-target="#monthly-income" type="button" role="tab"
-                                        aria-controls="monthly-income" aria-selected="false">Bulanan</button>
-                                </li>
-                            </ul>
-                        </div>
-                        <section>
-                            <div class="tab-content mt-5" id="myTabContent">
-                                <div class="tab-pane fade show active" id="daily-income" role="tabpanel"
-                                    aria-labelledby="daily-income-tab">
-                                    <div class="monthly-income-section">
-                                        <canvas id="penjualan-harian" width="400" height="100"></canvas>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="monthly-income" role="tabpanel"
-                                    aria-labelledby="monthly-income-tab">
-                                    <div class="monthly-income-section">
-                                        <canvas id="penjualan-bulanan" width="400" height="100"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--/ Revenue Report -->
-    </div>
+        @endif
+    </main>
 @endsection
 
 @section('scripts')
-    <script src="template-assets/admin/assets/vendor/libs/chartjs/chartjs.js"></script>
-    <script src="template-assets/admin/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
+    <script src="{{ asset('template-assets/admin/assets/vendor/libs/chartjs/chartjs.js') }}"></script>
 @endsection
 
 @section('js')
     <script>
-        const ctxBulanan = document.getElementById('penjualan-bulanan').getContext('2d');
-        const gradientBulanan = ctxBulanan.createLinearGradient(0, 0, 0, 250);
-        gradientBulanan.addColorStop(0, 'rgba(25, 56, 121, 0.25)');
-        gradientBulanan.addColorStop(1, 'rgba(25, 56, 121, 0.0)');
-
-        var labels = [
-            @if (isset($months))
-                @foreach ($months as $month)
-                    '{{ $month }}',
-                @endforeach
-            @endif
-        ];
-
-        const dataBulanan = {
-            labels: labels,
-            datasets: [{
-                    label: 'Penghasilan Kotor per Bulan',
-                    data: @if (isset($monthlyGrossSales))
-                        @json($monthlyGrossSales)
-                    @else
-                        []
-                    @endif ,
-                    backgroundColor: gradientBulanan,
-                    borderColor: 'rgba(25, 56, 121, 1)',
-                    borderWidth: 3,
-                    borderCapStyle: 'round',
-                    borderJoinStyle: 'round',
-                    pointBackgroundColor: 'rgba(25, 56, 121, 1)',
-                    pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 7,
-                    pointHoverBackgroundColor: 'rgba(25, 56, 121, 1)',
-                    pointHoverBorderColor: '#fff',
-                    pointHoverBorderWidth: 2,
-                    fill: true
-                },
-                {
-                    label: 'Penghasilan Bersih per Bulan',
-                    data: @if (isset($monthlyNetIncome))
-                        @json($monthlyNetIncome)
-                    @else
-                        []
-                    @endif ,
-                    backgroundColor: 'rgb(222, 255, 249)',
-                    borderColor: 'rgb(136, 215, 219)',
-                    borderWidth: 3,
-                    borderCapStyle: 'round',
-                    borderJoinStyle: 'round',
-                    pointBackgroundColor: 'rgb(136, 215, 219)',
-                    pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 7,
-                    pointHoverBackgroundColor: 'rgb(136, 215, 219)',
-                    pointHoverBorderColor: '#fff',
-                    pointHoverBorderWidth: 2,
-                    fill: true
-                }
-            ]
+        const chartColors = {
+            blue: '#1c3879',
+            gold: '#b68b43'
         };
 
-        var options = {
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: {
-                        display: false
-                    },
-                    ticks: {
-                        display: false
-                    },
-                    border: {
-                        display: false
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    },
-                    ticks: {
-                        display: false
-                    },
-                    border: {
-                        display: false
-                    }
-                }
-            },
-            responsive: true,
-            plugins: {
-                legend: {
-                    display: true
-                },
-                tooltip: {
-                    enabled: true
-                }
-            }
-        };
+        function createIncomeChart(canvasId, labels, grossData, commissionData) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || typeof Chart === 'undefined') return;
 
-        new Chart(ctxBulanan, {
-            type: 'line',
-            data: dataBulanan,
-            options: options
-        });
-    </script>
-
-    @php
-        $currentDate = new DateTime();
-        $currentMonth = $currentDate->format('m');
-        $daysInMonth = $currentDate->format('t');
-        $dates = [];
-        for ($i = 1; $i <= $daysInMonth; $i++) {
-            $dates[] = $currentDate->format('Y-m-') . str_pad($i, 2, '0', STR_PAD_LEFT);
-        }
-    @endphp
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const ctxHarian = document.getElementById('penjualan-harian').getContext('2d');
-            const gradientHarian = ctxHarian.createLinearGradient(0, 0, 0, 250);
-            gradientHarian.addColorStop(0, 'rgba(25, 56, 121, 0.25)');
-            gradientHarian.addColorStop(1, 'rgba(25, 56, 121, 0.0)');
-
-            var labels = [
-                @if (isset($dates))
-                    @foreach ($dates as $date)
-                        '{{ $date }}',
-                    @endforeach
-                @endif
-            ];
-
-            const dataHarian = {
-                labels: labels,
-                datasets: [{
-                        label: 'Penghasilan Kotor per Hari',
-                        data: @if (isset($dailyGrossSales))
-                            @json($dailyGrossSales)
-                        @else
-                            []
-                        @endif ,
-                        backgroundColor: gradientHarian,
-                        borderColor: 'rgba(25, 56, 121, 1)',
-                        borderWidth: 3,
-                        pointBackgroundColor: 'rgba(25, 56, 121, 1)',
-                        pointBorderColor: '#fff',
-                        pointBorderWidth: 2,
-                        pointRadius: 5,
-                        pointHoverRadius: 7,
-                        pointHoverBackgroundColor: 'rgba(25, 56, 121, 1)',
-                        pointHoverBorderColor: '#fff',
-                        pointHoverBorderWidth: 2,
-                        fill: false, // Tidak mengisi area di bawah garis
-                        tension: 0.1 // Garis lurus
-                    },
-                    {
-                        label: 'Penghasilan Bersih per Hari',
-                        data: @if (isset($dailySales))
-                            @json($dailySales)
-                        @else
-                            []
-                        @endif ,
-                        backgroundColor: 'rgb(222, 255, 249)',
-                        borderColor: 'rgb(136, 215, 219)',
-                        borderWidth: 3,
-                        pointBackgroundColor: 'rgb(136, 215, 219)',
-                        pointBorderColor: '#fff',
-                        pointBorderWidth: 2,
-                        pointRadius: 5,
-                        pointHoverRadius: 7,
-                        pointHoverBackgroundColor: 'rgb(136, 215, 219)',
-                        pointHoverBorderColor: '#fff',
-                        pointHoverBorderWidth: 2,
-                        fill: true,
-                        tension: 0.1 // Garis lurus
-                    }
-                ]
-            };
-
-            var options = {
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            display: false
-                        },
-                        border: {
-                            display: false
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            display: false
-                        },
-                        border: {
-                            display: false
-                        }
-                    }
-                },
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: true
-                    },
-                    tooltip: {
-                        enabled: true
-                    }
-                }
-            };
-
-            new Chart(ctxHarian, {
+            new Chart(canvas, {
                 type: 'line',
-                data: dataHarian,
-                options: options
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'GMV',
+                        data: grossData,
+                        borderColor: chartColors.blue,
+                        backgroundColor: 'rgba(28, 56, 121, .08)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: .3
+                    }, {
+                        label: 'Komisi',
+                        data: commissionData,
+                        borderColor: chartColors.gold,
+                        backgroundColor: 'rgba(182, 139, 67, .08)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: .3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true },
+                        x: { grid: { display: false } }
+                    }
+                }
             });
-        });
+        }
+
+        createIncomeChart(
+            'penjualan-harian',
+            @json($dailyLabels),
+            @json($dailyGrossSales),
+            @json($dailySales)
+        );
+        createIncomeChart(
+            'penjualan-bulanan',
+            @json($months),
+            @json($monthlyGrossSales),
+            @json($monthlyNetIncome)
+        );
     </script>
 @endsection

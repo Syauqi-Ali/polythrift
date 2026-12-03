@@ -194,6 +194,11 @@
                   'FAILED' => ['Pembayaran Gagal', 'danger'],
                 ];
                 [$statusLabel, $statusColor] = $statusLabels[$item->status] ?? [$item->status, 'secondary'];
+                $storeNames = $item->order
+                  ->map(fn ($order) => $order->product?->userstore?->name)
+                  ->filter()
+                  ->unique()
+                  ->join(', ');
               @endphp
               <tr>
                 <td>{{ $transactions->firstItem() + $loop->index }}</td>
@@ -201,7 +206,7 @@
                   <div class="fw-semibold">{{ $item->user?->name ?: '-' }}</div>
                   <small class="text-muted">{{ $item->user?->email }}</small>
                 </td>
-                <td>{{ $item->userstore?->name ?: '-' }}</td>
+                <td>{{ $storeNames ?: '-' }}</td>
                 <td>Rp {{ number_format($item->total ?? 0, 0, ',', '.') }}</td>
                 <td>{{ $item->created_at?->translatedFormat('d F Y') }}</td>
                 <td class="text-center">
@@ -215,7 +220,7 @@
                     style="background:#7367f0;color:#fff" data-bs-toggle="modal"
                     data-bs-target="#detailTransactionModal"
                     data-buyer="{{ $item->user?->name ?: '-' }}"
-                    data-store="{{ $item->userstore?->name ?: '-' }}"
+                    data-store="{{ $storeNames ?: '-' }}"
                     data-date="{{ $item->created_at?->translatedFormat('d F Y') }}"
                     data-reference="{{ $item->reference_id }}"
                     data-payment="{{ $item->payment_method }}"

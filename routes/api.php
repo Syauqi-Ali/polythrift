@@ -14,6 +14,6 @@ use App\Http\Controllers\StoreRegistrationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth:sanctum,web', 'role:admin'])->group(function () {
+Route::middleware(['auth:sanctum,web', 'role:admin|Super Admin'])->group(function () {
     Route::get('/products', [ProductController::class, 'index']);
 });

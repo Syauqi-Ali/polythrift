@@ -11,7 +11,6 @@ use App\Models\UserStore;
 use App\Models\Product;
 use App\Models\Ulasan;
 use Auth;
-use Carbon\Carbon;
 
 
 class StoreProfileController extends Controller
@@ -21,15 +20,20 @@ class StoreProfileController extends Controller
      */
     public function index(UserStore $store)
     {
-        $time = Carbon::now()->format('H:i');
-        $isProduct = Product::query()
+        $productCategories = ProductCategory::all();
+        $products = Product::query()
             ->where('store_id', $store->id)
+            ->where('status', 'active')
+            ->latest()
             ->get();
-        $reviews = Ulasan::whereHas('product', function ($query) use ($store) {
-            $query->where('store_id', $store->id);
-        })->get();
+        $reviews = Ulasan::with(['product', 'user'])
+            ->whereHas('product', function ($query) use ($store) {
+                $query->where('store_id', $store->id);
+            })
+            ->latest()
+            ->get();
 
-        return view('store.index', compact('store', 'isProduct', 'time', 'reviews'));
+        return view('store.index', compact('store', 'products', 'productCategories', 'reviews'));
     }
 
     public function productDetail(UserStore $store, string $slug)
