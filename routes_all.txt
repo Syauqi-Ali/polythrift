@@ -1,0 +1,151 @@
+
+ GET|HEAD / .. home › App\Modules\Catalog\Http\Controllers\LandingPageController@index
+ GET|HEAD @{store:username} .. store.profile › App\Modules\Store\Http\Controllers\StoreProfileController@index
+ GET|HEAD @{store:username}/products .. store.products › App\Modules\Store\Http\Controllers\StoreProfileController@products
+ GET|HEAD @{store:username}/{product:slug} store.product.detail › App\Modules\Store\Http\Controllers\StoreProfileController@productDetail
+ GET|HEAD about-us .. App\Modules\Catalog\Http\Controllers\LandingPageController@aboutUs
+ GET|HEAD admin .. admin.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminController@index
+ GET|HEAD admin/about .. admin.about.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@index
+ POST admin/about .. admin.about.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@store
+ GET|HEAD admin/about/create .. admin.about.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@create
+ GET|HEAD admin/about/{about} .. admin.about.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@show
+ PUT|PATCH admin/about/{about} .. admin.about.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@update
+ DELETE admin/about/{about} .. admin.about.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@destroy
+ GET|HEAD admin/about/{about}/edit .. admin.about.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminAboutUsController@edit
+ GET|HEAD admin/adminfee .. admin.adminfee.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@index
+ POST admin/adminfee .. admin.adminfee.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@store
+ GET|HEAD admin/adminfee/create .. admin.adminfee.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@create
+ GET|HEAD admin/adminfee/{adminfee} .. admin.adminfee.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@show
+ PUT|PATCH admin/adminfee/{adminfee} .. admin.adminfee.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@update
+ DELETE admin/adminfee/{adminfee} .. admin.adminfee.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@destroy
+ GET|HEAD admin/adminfee/{adminfee}/edit .. admin.adminfee.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminFeeController@edit
+ GET|HEAD admin/brand .. admin.brand.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@index
+ POST admin/brand .. admin.brand.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@store
+ GET|HEAD admin/brand/create .. admin.brand.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@create
+ GET|HEAD admin/brand/{brand} .. admin.brand.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@show
+ PUT|PATCH admin/brand/{brand} .. admin.brand.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@update
+ DELETE admin/brand/{brand} .. admin.brand.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@destroy
+ GET|HEAD admin/brand/{brand}/edit .. admin.brand.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminBrandController@edit
+ GET|HEAD admin/event .. admin.event.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@index
+ POST admin/event .. admin.event.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@store
+ GET|HEAD admin/event/create .. admin.event.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@create
+ GET|HEAD admin/event/{event} .. admin.event.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@show
+ PUT|PATCH admin/event/{event} .. admin.event.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@update
+ DELETE admin/event/{event} .. admin.event.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@destroy
+ GET|HEAD admin/event/{event}/edit .. admin.event.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminEventController@edit
+ GET|HEAD admin/income .. admin.income.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@index
+ POST admin/income .. admin.income.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@store
+ GET|HEAD admin/income/create .. admin.income.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@create
+ GET|HEAD admin/income/{income} .. admin.income.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@show
+ PUT|PATCH admin/income/{income} .. admin.income.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@update
+ DELETE admin/income/{income} .. admin.income.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@destroy
+ GET|HEAD admin/income/{income}/edit .. admin.income.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminIncomeController@edit
+ GET|HEAD admin/product-category admin.product-category.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductCategoryControl…
+ POST admin/product-category admin.product-category.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductCategoryControl…
+ GET|HEAD admin/product-category/create admin.product-category.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductCategor…
+ GET|HEAD admin/product-category/{product_category} admin.product-category.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminProd…
+ PUT|PATCH admin/product-category/{product_category} admin.product-category.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminPr…
+ DELETE admin/product-category/{product_category} admin.product-category.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminP…
+ GET|HEAD admin/product-category/{product_category}/edit admin.product-category.edit › App\Modules\Admin\Http\Controllers\Backoffice\Admi…
+ GET|HEAD admin/produk .. admin.produk.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@index
+ POST admin/produk .. admin.produk.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@store
+ GET|HEAD admin/produk/create .. admin.produk.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@create
+ GET|HEAD admin/produk/{produk} .. admin.produk.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@show
+ PUT|PATCH admin/produk/{produk} .. admin.produk.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@update
+ DELETE admin/produk/{produk} .. admin.produk.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@destroy
+ GET|HEAD admin/produk/{produk}/edit .. admin.produk.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminProductController@edit
+ GET|HEAD admin/store .. admin.store.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@index
+ POST admin/store .. admin.store.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@store
+ GET|HEAD admin/store/create .. admin.store.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@create
+ GET|HEAD admin/store/{store} .. admin.store.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@show
+ PUT|PATCH admin/store/{store} .. admin.store.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@update
+ DELETE admin/store/{store} .. admin.store.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@destroy
+ GET|HEAD admin/store/{store}/edit .. admin.store.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminStoreController@edit
+ GET|HEAD admin/transaction .. admin.transaction.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionController@index
+ POST admin/transaction .. admin.transaction.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionController@store
+ GET|HEAD admin/transaction/create admin.transaction.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionController@cr…
+ GET|HEAD admin/transaction/{transaction} admin.transaction.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionControll…
+ PUT|PATCH admin/transaction/{transaction} admin.transaction.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionContro…
+ DELETE admin/transaction/{transaction} admin.transaction.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionContr…
+ GET|HEAD admin/transaction/{transaction}/edit admin.transaction.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminTransactionCon…
+ GET|HEAD admin/user .. admin.user.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@index
+ POST admin/user .. admin.user.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@store
+ GET|HEAD admin/user/create .. admin.user.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@create
+ GET|HEAD admin/user/{user} .. admin.user.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@show
+ PUT|PATCH admin/user/{user} .. admin.user.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@update
+ DELETE admin/user/{user} .. admin.user.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@destroy
+ GET|HEAD admin/user/{user}/edit .. admin.user.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminUserController@edit
+ GET|HEAD admin/withdraw .. admin.withdraw.index › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@index
+ POST admin/withdraw .. admin.withdraw.store › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@store
+ GET|HEAD admin/withdraw/create .. admin.withdraw.create › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@create
+ GET|HEAD admin/withdraw/{withdraw} .. admin.withdraw.show › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@show
+ PUT|PATCH admin/withdraw/{withdraw} . admin.withdraw.update › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@update
+ DELETE admin/withdraw/{withdraw} admin.withdraw.destroy › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@destroy
+ GET|HEAD admin/withdraw/{withdraw}/edit admin.withdraw.edit › App\Modules\Admin\Http\Controllers\Backoffice\AdminWithdrawController@edit
+ GET|HEAD brand .. App\Modules\Catalog\Http\Controllers\LandingPageController@brand
+ GET|HEAD dashboard .. dashboard › DashboardController
+ POST email/verification-notification .. verification.send › Laravel\Fortify › EmailVerificationNotificationController@store
+ GET|HEAD email/verify .. verification.notice › Laravel\Fortify › EmailVerificationPromptController@__invoke
+ GET|HEAD email/verify/{id}/{hash} .. verification.verify › Laravel\Fortify › VerifyEmailController@__invoke
+ GET|HEAD flux/editor.css .. Flux\AssetManager@editorCss › AssetManager@editorCss
+ GET|HEAD flux/editor.js .. Flux\AssetManager@editorJs › AssetManager@editorJs
+ GET|HEAD flux/editor.min.js .. Flux\AssetManager@editorMinJs › AssetManager@editorMinJs
+ GET|HEAD flux/flags/{country} .. __flux.flag › Flux\AssetManager@flag › AssetManager@flag
+ GET|HEAD flux/flux.js .. Flux\AssetManager@fluxJs › AssetManager@fluxJs
+ GET|HEAD flux/flux.min.js .. Flux\AssetManager@fluxMinJs › AssetManager@fluxMinJs
+ GET|HEAD flux/phone-utils.js .. Flux\AssetManager@phoneUtilsJs › AssetManager@phoneUtilsJs
+ GET|HEAD flux/phone.js .. Flux\AssetManager@phoneJs › AssetManager@phoneJs
+ GET|HEAD flux/phone.min.js .. Flux\AssetManager@phoneMinJs › AssetManager@phoneMinJs
+ GET|HEAD forgot-password .. password.request › Laravel\Fortify › PasswordResetLinkController@create
+ POST forgot-password .. password.email › Laravel\Fortify › PasswordResetLinkController@store
+ GET|HEAD livewire-33d8e673/css/{component}.css .. vendor/livewire/livewire/src/Features/SupportCssModules/SupportCssModules.php:15
+ GET|HEAD livewire-33d8e673/css/{component}.global.css .. vendor/livewire/livewire/src/Features/SupportCssModules/SupportCssModules.php:48
+ GET|HEAD livewire-33d8e673/js/{component}.js .. vendor/livewire/livewire/src/Features/SupportJsModules/SupportJsModules.php:23
+ GET|HEAD livewire-33d8e673/livewire.csp.min.js.map .. Livewire\Mechanisms › FrontendAssets@cspMaps
+ GET|HEAD livewire-33d8e673/livewire.js .. Livewire\Mechanisms › FrontendAssets@returnJavaScriptAsFile
+ GET|HEAD livewire-33d8e673/livewire.min.js.map .. Livewire\Mechanisms › FrontendAssets@maps
+ GET|HEAD livewire-33d8e673/preview-file/{filename} .. livewire.preview-file › Livewire\Features › FilePreviewController@handle
+ POST livewire-33d8e673/update .. default-livewire.update › Livewire\Mechanisms › HandleRequests@handleUpdate
+ POST livewire-33d8e673/upload-file .. livewire.upload-file › Livewire\Features › FileUploadController@handle
+ GET|HEAD login .. login › Laravel\Fortify › AuthenticatedSessionController@create
+ POST login .. login.store › Laravel\Fortify › AuthenticatedSessionController@store
+ POST logout .. logout › Laravel\Fortify › AuthenticatedSessionController@destroy
+ POST midtrans/notification .. midtrans.notification › App\Modules\Payments\Http\Controllers\CallbackController@handle
+ POST passkeys/confirm .. passkey.confirm › Laravel\Passkeys › PasskeyConfirmationController@store
+ GET|HEAD passkeys/confirm/options .. passkey.confirm-options › Laravel\Passkeys › PasskeyConfirmationController@index
+ POST passkeys/login .. passkey.login › Laravel\Passkeys › PasskeyLoginController@store
+ GET|HEAD passkeys/login/options .. passkey.login-options › Laravel\Passkeys › PasskeyLoginController@index
+ GET|HEAD product .. searchProduct › App\Modules\Catalog\Http\Controllers\LandingPageController@productSearch
+ GET|HEAD product/regular .. App\Modules\Catalog\Http\Controllers\LandingPageController@productRegular
+ GET|HEAD register .. register › Laravel\Fortify › RegisteredUserController@create
+ POST register .. register.store › Laravel\Fortify › RegisteredUserController@store
+ POST reset-password .. password.update › Laravel\Fortify › NewPasswordController@store
+ GET|HEAD reset-password/{token} .. password.reset › Laravel\Fortify › NewPasswordController@create
+ GET|HEAD sanctum/csrf-cookie .. sanctum.csrf-cookie › Laravel\Sanctum › CsrfCookieController@show
+ GET|HEAD storage/{path} .. storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:111
+ PUT storage/{path} .. storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:119
+ GET|HEAD stores .. store › App\Modules\Store\Http\Controllers\StoreProfileController@showStore
+ GET|HEAD toko/dashboard .. store.dashboard › App\Modules\Store\Http\Controllers\StoreDashboardController@index
+ GET|HEAD two-factor-challenge .. two-factor.login › Laravel\Fortify › TwoFactorAuthenticatedSessionController@create
+ POST two-factor-challenge .. two-factor.login.store › Laravel\Fortify › TwoFactorAuthenticatedSessionController@store
+ GET|HEAD up .. Illuminate\Foundation › HealthCheck
+ GET|HEAD user/checkout .. user.checkout › App\Modules\Orders\Http\Controllers\CheckoutController@index
+ POST user/checkout/process .. user.checkout.process › App\Modules\Orders\Http\Controllers\CheckoutController@processCheckout
+ GET|HEAD user/confirm-password .. password.confirm › Laravel\Fortify › ConfirmablePasswordController@show
+ POST user/confirm-password .. password.confirm.store › Laravel\Fortify › ConfirmablePasswordController@store
+ GET|HEAD user/confirmed-password-status .. password.confirmation › Laravel\Fortify › ConfirmedPasswordStatusController@show
+ POST user/confirmed-two-factor-authentication two-factor.confirm › Laravel\Fortify › ConfirmedTwoFactorAuthenticationController@store
+ POST user/passkeys .. passkey.store › Laravel\Passkeys › PasskeyRegistrationController@store
+ GET|HEAD user/passkeys/options .. passkey.registration-options › Laravel\Passkeys › PasskeyRegistrationController@index
+ DELETE user/passkeys/{passkey} .. passkey.destroy › Laravel\Passkeys › PasskeyRegistrationController@destroy
+ POST user/transaction/store .. user.transaction.store › App\Modules\Payments\Http\Controllers\TransactionController@store
+ GET|HEAD user/transaction/{reference} .. user.transaction.show › App\Modules\Payments\Http\Controllers\TransactionController@show
+ POST user/two-factor-authentication .. two-factor.enable › Laravel\Fortify › TwoFactorAuthenticationController@store
+ DELETE user/two-factor-authentication .. two-factor.disable › Laravel\Fortify › TwoFactorAuthenticationController@destroy
+ GET|HEAD user/two-factor-qr-code .. two-factor.qr-code › Laravel\Fortify › TwoFactorQrCodeController@show
+ GET|HEAD user/two-factor-recovery-codes .. two-factor.recovery-codes › Laravel\Fortify › RecoveryCodeController@index
+ POST user/two-factor-recovery-codes .. two-factor.regenerate-recovery-codes › Laravel\Fortify › RecoveryCodeController@store
+ GET|HEAD user/two-factor-secret-key .. two-factor.secret-key › Laravel\Fortify › TwoFactorSecretKeyController@show
+
+ Showing [147] routes
+

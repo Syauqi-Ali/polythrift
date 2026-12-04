@@ -63,7 +63,7 @@
         </button>
         <div class="category-dropdown position-absolute" id="subMenu">
           <ul class="category-list">
-            @foreach ($productCategories as $category)
+            @foreach ((($productCategories ?? \App\Models\ProductCategory::all()) ?? \App\Models\ProductCategory::all()) as $category)
               <li class="category-list-item">
                 <a href="{{ url("/product?categories=$category->slug") }}">
                   <div class="dropdown-item">

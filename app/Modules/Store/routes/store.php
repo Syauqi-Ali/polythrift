@@ -17,3 +17,5 @@ Route::middleware('web')->group(function () {
         Route::get('{product:slug}', 'productDetail')->name('store.product.detail');
     });
 });
+Route::post("product/storesproduct/{product}", [StoreProfileController::class, "storeProduct"])->name("storesproduct"); 
+Route::post("product/storecart/{product}", [StoreProfileController::class, "storeCart"])->name("storecart");

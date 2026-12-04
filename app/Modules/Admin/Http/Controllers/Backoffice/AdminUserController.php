@@ -9,7 +9,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\UpdateUserRequest;
-use App\Models\cart;
+use App\Models\Cart;
 use App\Models\Favorite;
 
 class AdminUserController extends Controller
