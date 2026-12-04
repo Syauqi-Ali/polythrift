@@ -4,227 +4,151 @@
 
 @push('style')
   <style>
-    @font-face {
-      font-family: "PlusJakartaSans";
-      src: url("{{ asset('fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf') }}");
-      font-weight: 900;
+    @font-face { font-family: "PlusJakartaSans"; src: url("{{ asset('fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf') }}"); font-weight: 900; }
+    .hero#hero { z-index: 10; h5, h1 { font-family: 'PlusJakartaSans'; } }
+    .content-wrapper { position: relative; }
+    .shape-wrapper { overflow: hidden; }
+    .shape-wrapper .svg-container { width: 100%; position: absolute; margin-top: -10rem; z-index: 1; }
+    .shape-wrapper .circle-shape { position: absolute; z-index: 2; width: 50rem; height: 50rem; margin-top: 10rem; border-radius: 50%; }
+    .shape-wrapper .circle-shape:nth-child(2) { top: 0; left: 0; margin-left: -25rem; background: #1c3879; }
+    .shape-wrapper .circle-shape:nth-child(3) { top: 0; right: 0; margin-left: 0; width: 32rem; height: 32rem; margin-top: 15rem; background: #1c3879; margin-right: -15rem; z-index: 3; }
+    .product-category { background: #fff; padding-top: 5rem; padding-bottom: 5rem; }
+    .product-category h5, .product-category a.view, .product.arrival h5, .product.arrival a.view { color: white; }
+    .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background: rgba(0,0,0,0.4); justify-content: center; align-items: center; }
+    .modal-content { background: #fefefe; margin: auto; padding: 20px; border: 1px solid #888; width: 100%; max-width: 60rem; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+    .close:hover, .close:focus { color: black; text-decoration: none; cursor: pointer; }
+    .custom-shape-divider-bottom-1720696250 { position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg); }
+    .custom-shape-divider-bottom-1720696250 svg { position: relative; display: block; width: calc(100% + 1.3px); height: 58px; }
+    .custom-shape-divider-bottom-1720696250 .shape-fill { fill: #1C3879; }
+    .custom-shape-divider-bottom-1720697255 { position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg); }
+    .custom-shape-divider-bottom-1720697255 svg { position: relative; display: block; width: calc(100% + 1.3px); height: 58px; }
+    .custom-shape-divider-bottom-1720697255 .shape-fill { fill: #EEEEEE; }
+
+    /* Kategori horizontal scroll */
+    .category-row { 
+        display: flex; 
+        gap: 1.5rem; 
+        overflow-x: auto; 
+        scroll-behavior: smooth; 
+        padding: .5rem 0 1.5rem;
+        scrollbar-width: none; 
+        -ms-overflow-style: none;
     }
+    .category-row::-webkit-scrollbar { display: none; }
+    .category-item { flex: 0 0 auto; width: 160px; background: #fff; border: 1px solid #ece8df; border-radius: 1rem; overflow: hidden; transition: .2s; }
+    .category-item:hover { transform: translateY(-3px); box-shadow: 0 .8rem 2rem rgba(28,56,121,.12); border-color: #1c3879; }
+    .category-item img { width: 100%; height: 160px; object-fit: cover; }
+    .category-label { padding: 1rem; text-align: center; }
+    .category-label h5 { margin: 0; color: #1c3879; font-size: 1.1rem; font-weight: 700; white-space: nowrap; overflow: hidden; }
 
-    .hero#hero {
-      z-index: 10;
-
-      h5,
-      h1 {
-        font-family: 'PlusJakartaSans';
-      }
-    }
-
-    .content-wrapper {
-      position: relative;
-    }
-
-    .shape-wrapper {
+    /* Custom Catalog Styles for Arrival Section */
+    .arrival-section .catalog-product-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      padding-bottom: 0;
       overflow: hidden;
-    }
-
-    .shape-wrapper .svg-container {
-      width: 100%;
-      position: absolute;
-      margin-top: -10rem;
-      z-index: 1;
-      /* filter: drop-shadow(1px 4px 20px rgba(0, 0, 0, .125)); */
-      /* -ms-filter: drop-shadow(1px 4px 20px rgba(0, 0, 0, .125)); */
-    }
-
-    .shape-wrapper .circle-shape {
-      position: absolute;
-      z-index: 2;
-      width: 50rem;
-      height: 50rem;
-      margin-top: 10rem;
-      border-radius: 50%;
-    }
-
-    .shape-wrapper .circle-shape:nth-child(2) {
-      top: 0;
-      left: 0;
-      margin-left: -25rem;
-      background: #1c3879;
-    }
-
-    .shape-wrapper .circle-shape:nth-child(3) {
-      top: 0;
-      right: 0;
-      margin-left: 0;
-      width: 32rem;
-      height: 32rem;
-      margin-top: 15rem;
-      background: #1c3879;
-      margin-right: -15rem;
-      z-index: 3;
-    }
-
-    .product-category {
+      border: 1px solid #eceff3;
+      border-radius: 1rem;
       background: #fff;
-      padding-top: 5rem;
-      padding-bottom: 5rem;
+      box-shadow: 0 .4rem 1.6rem rgba(35, 44, 64, .04);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
     }
 
-    .product-category h5,
-    .product-category a.view,
-    .product.arrival h5,
-    .product.arrival a.view {
-      color: white;
+    .arrival-section .catalog-product-card:hover {
+      border-color: #cbd4e4;
+      box-shadow: 0 .8rem 2rem rgba(28, 56, 121, .08);
+      transform: translateY(-2px);
     }
 
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 100;
-      left: 0;
-      top: 0;
+    .arrival-section .catalog-product-card .product-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #f5f6f8;
+    }
+
+    .arrival-section .catalog-product-card .product-img > img {
       width: 100%;
       height: 100%;
-      overflow: auto;
-      background-color: rgb(0, 0, 0);
-      background-color: rgba(0, 0, 0, 0.4);
-      justify-content: center;
+      object-fit: cover;
+    }
+
+    .arrival-section .catalog-product-card .product-info {
+      margin: 0 !important;
+      padding: 1.2rem 1.4rem .4rem !important;
+      text-align: left;
+    }
+
+    .arrival-section .catalog-product-card .product-description {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .arrival-section .catalog-product-card .catalog-product-store {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .modal-content {
-      background-color: #fefefe;
-      margin: auto;
-      padding: 20px;
-      border: 1px solid #888;
-      width: 100%;
-      max-width: 60rem;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-
-    .close {
-      color: #aaa;
-      float: right;
-      font-size: 28px;
-      font-weight: bold;
-    }
-
-    .close:hover,
-    .close:focus {
-      color: black;
+      gap: .6rem;
+      margin-bottom: .7rem;
+      color: #687080;
+      font-size: 1.2rem;
       text-decoration: none;
-      cursor: pointer;
     }
 
-    .custom-shape-divider-bottom-1720696250 {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
+    .arrival-section .catalog-product-card .catalog-product-store i {
+      color: #1c3879;
+    }
+
+    .arrival-section .catalog-product-card .product-details {
+      display: -webkit-box;
       overflow: hidden;
-      line-height: 0;
-      transform: rotate(180deg);
+      color: #242a36;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-decoration: none;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
 
-    .custom-shape-divider-bottom-1720696250 svg {
-      position: relative;
-      display: block;
-      width: calc(100% + 1.3px);
-      height: 58px;
+    .arrival-section .catalog-product-card .price {
+      margin-top: .6rem;
     }
 
-    .custom-shape-divider-bottom-1720696250 .shape-fill {
-      fill: #1C3879;
+    .arrival-section .catalog-product-card .price .new-price {
+      color: #1c3879;
+      font-size: 1.6rem;
+      font-weight: 700;
     }
 
-    .custom-shape-divider-bottom-1720697255 {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      overflow: hidden;
-      line-height: 0;
-      transform: rotate(180deg);
+    .arrival-section .catalog-product-card .product-cart-btn {
+      position: static !important;
+      inset: auto !important;
+      margin: auto 1.4rem 1.4rem !important;
+      padding-top: 1rem;
     }
 
-    .custom-shape-divider-bottom-1720697255 svg {
-      position: relative;
-      display: block;
-      width: calc(100% + 1.3px);
-      height: 58px;
-    }
-
-    .custom-shape-divider-bottom-1720697255 .shape-fill {
-      fill: #EEEEEE;
-    }
-
-    .grid {
-      justify-content: center;
-    }
-
-    .grid:after {
-      content: '';
-      display: block;
-      clear: both;
-    }
-
-    .grid-sizer,
-    .grid-item {
-      width: 14.285714285714286%;
-      margin-left: 20px;
-    }
-
-    .grid-item {
-      /* flex-shrink: 0; */
-      aspect-ratio: 1 / 1;
-      float: left;
-      border: 2px solid #ffffff;
-      /* margin: 0 5px 5px; */
-      background-color: #ffffff73;
-      /* margin-left:1px !important;
-                                                                                                                                                                                                                        margin-right: 1px !important; */
-      /* Tambahkan margin jika perlu */
-    }
-
-    .grid-item img {
-      border-radius: 5px;
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      transition: top 0.5s ease-in-out, opacity 0.5s ease-in-out;
-    }
-
-    .grid-item img {
-      border-radius: 5px;
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      transition: top 0.5s ease-in-out, opacity 0.5s ease-in-out;
-    }
-
-    .blok {
-      background-color: #ffffffb2;
-      border-radius: 6px;
-      padding: 10px;
-      width: 100%;
-      height: 100%;
-      word-wrap: break-word;
+    .arrival-section .catalog-product-card .product-btn {
+      display: block !important;
+      width: 100% !important;
+      padding: .8rem 1rem !important;
+      border-radius: .7rem !important;
+      background: #1c3879 !important;
+      color: #fff !important;
+      font-size: 1.3rem !important;
+      font-weight: 600;
       text-align: center;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      visibility: hidden;
-      opacity: 0;
-      transition: visibility 0s, opacity 0.5s ease-in-out, top 0.5s ease-in-out;
+      text-decoration: none;
     }
 
-    .grid-item:hover .blok {
-      top: 50%;
-      visibility: visible;
-      opacity: 1;
+    .arrival-section .catalog-product-card .product-btn:hover {
+      background: #152b5e !important;
+      color: #fff !important;
     }
   </style>
 @endpush
@@ -280,17 +204,14 @@
         </li>
       </ul>
 
-      <div class="grid mt-4">
-        <div class="grid-sizer"></div>
+      <div class="category-row mt-4" role="list" aria-label="Kategori produk">
         @foreach ($productCategories as $category)
-          <div class="grid-item {{ $category->type }}" data-route="{{ url("/product?categories=$category->slug") }}">
-            <div class="blok">
-              <h5 style="color:#1C3879; font-size:30px; margin-top:40%; text-transform:capitalize;"> {{ $category->slug }}
-              </h5>
+          <a href="{{ url("/product?categories=$category->slug") }}" class="category-item" role="listitem" style="text-decoration:none; color:inherit;">
+            <img src="{{ asset("storage/{$category->icon}") }}" alt="{{ $category->title }}" loading="lazy">
+            <div class="category-label">
+              <h5>{{ $category->title }}</h5>
             </div>
-            <img src="{{ asset("storage/{$category->icon}") }}" style="width:125px;hieght:125px;border-radius:20px;"
-              class="h-100 w-100">
-          </div>
+          </a>
         @endforeach
       </div>
     </div>
@@ -310,7 +231,7 @@
       </div>
     </div>
 
-    <section class="product arrival mt-5 " style="z-index: 3;position: relative; ">
+    <section class="product arrival mt-5" style="z-index: 3;position: relative;">
       <div class="container">
         <div class="section-title">
           <h5 style="color: #1c3879;">TERBARU!</h5>
@@ -318,169 +239,38 @@
             Semua</a>
         </div>
         <div class="arrival-section">
-          <div>
-            <style style="/*display: block; white-space: pre;*/" contenteditable="">
-              @media (max-width: 320px) {
-                .product-wrapper {
-                  height: 22.5rem;
-                }
-
-                .product-wrapper .product-img {
-                  height: 15rem;
-                }
-
-                .product-wrapper .product-store {
-                  border: 1px solid #e6d5d593;
-                  background-color: #ffffff;
-                  width: 100%;
-                }
-
-                .product-wrapper .product-store .wrapper-product {
-                  width: 38rem;
-                  padding: 2rem 0 2rem 4rem;
-                }
-
-                .product-wrapper .product-store i {
-                  margin-left: -3rem;
-                  color: #215791;
-                  font-size: 1.75rem;
-                }
-
-                .product-wrapper .product-store a {
-                  font-weight: bold;
-                  margin-left: 1rem;
-                  font-size: 1.55rem;
-                  color: gray;
-                }
-
-                .product-wrapper .product-store .new-price {
-                  font-size: 1.70rem
-                }
-
-                .product-wrapper .product-btn {
-                  padding: 0.9rem 2rem;
-                  border-top-left-radius: 3rem;
-                  font-size: 1rem;
-                }
-              }
-            </style>
-          </div>
-          <swiper-container slides-per-view="4" loop="true" navigation="true" space-between="30" autoplay-delay="10000"
-            autoplay-disable-on-interaction="false">
-            @foreach ($product as $item)
-              <swiper-slide id="cardButton">
-                <div class="product-wrapper" data-aos="fade-up">
-                  <div class="product-img">
-                    <img src="{{ asset("storage/$item->thumbnail") }}" alt="product-img" class="object-fit-cover">
-                    <div class="product-cart-items">
-                      <div class="product-cart-items">
-                        @auth
-                          {{-- @role('user')
-                          <form action="{{ route('storesproduct', $item->id) }}" method="POST">
-                            @csrf
-                            <button class="favourite cart-item">
-                              <span>
-                                <i class="fas fa-heart" style="font-size: 18px;"></i>
-                              </span>
-                            </button>
-                          </form>
-                          <form action="{{ route('storecart', $item->id) }}" method="POST">
-                            @csrf
-                            <button class="favourite cart-item">
-                              <span>
-                                <i class="fas fa-shopping-cart" style="font-size: 18px;"></i>
-                              </span>
-                            </button>
-                          </form>
-                          @endrole --}}
-                        @else
-                          <a href="{{ route('login') }}" class="favourite cart-item">
-                            <span>
-                              <i class="fas fa-heart"></i>
-                            </span>
-                          </a>
-                          <a href="{{ route('login') }}" class="favourite cart-item">
-                            <span>
-                              <i class="fas fa-shopping-cart"></i>
-                            </span>
-                          </a>
-                        @endauth
-                        <a data-id="{{ $item->id }}" class="compare item-cart openShareModal">
-                          <span>
-                            <i class="fas fa-share"></i>
-                          </span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+          <div class="row g-4 align-items-stretch">
+            @foreach ($product->take(8) as $item)
+              <div class="col-12 col-sm-6 col-lg-4 col-xl-3" data-aos="fade-up">
+                <article class="catalog-product-card h-100">
+                  <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}" class="product-img">
+                    <img src="{{ asset("storage/$item->thumbnail") }}" alt="{{ $item->title }}" loading="lazy">
+                  </a>
                   <div class="product-info">
                     <div class="product-description">
-
-                      {{-- STORE --}}
-                      <div class="ticket-row store-header product-store" style="">
-                        {{-- STORE --}}
-                        <tr class="table-row ticket-row store-header product-store"
-                          style="border: 1px solid #e6d5d593; background-color: #ffffff; width:100%;">
-                          <td class="table-wrapper wrapper-product" style="display: flex; align-items: center;">
-                            <div class="form-check" style="display: flex; align-items: center; margin-left: 1rem;">
-                              <i class="fa-solid fa-store"
-                                style="margin-left: -3rem; color: #215791; font-size: 1.75rem;"></i>
-                              {{-- <a href="{{ route('store.profile', ['store' => $item->userStore->username]) }}" style="font-weight: bold; margin-left: 1rem; font-size: 1.55rem; color: gray;">{{ $item->userStore->name }}</a> --}}
-                            </div>
-                          </td><br>
-                        </tr>
-                        {{-- <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}" class="product-details" style="font-size: 1.85rem"> --}}
-                          {{ $item->title }}
-                        </a>
-                        <div class="price">
-                          <span class="new-price" style="">Rp{{ number_format($item->price, 0, null, '.') }}
-                          </span>
-                        </div>
+                      <a class="catalog-product-store" href="{{ route('store.profile', ['store' => $item->userStore->username]) }}">
+                        <i class="fa-solid fa-store" aria-hidden="true"></i>
+                        {{ $item->userStore->name }}
+                      </a>
+                      <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
+                        class="product-details">{{ $item->title }}</a>
+                      <div class="price">
+                        <span class="new-price">Rp{{ number_format($item->price, 0, '', '.') }}</span>
                       </div>
                     </div>
-                    {{-- <form action="{{ route('user.checkout.process') }}" method="post">
-                      @csrf
-                      <div class="product-cart-btn" style="bottom:0;">
-                        <input type="hidden" value="{{ $item->id }}" name="product_id[]">
-                        <button type="submit" class="product-btn">Beli sekarang</button>
-                      </div>
-                    </form> --}}
                   </div>
-                </div>
-              </swiper-slide>
-            @endforeach
-          </swiper-container>
-          @foreach ($product as $item)
-            <div id="shareModal-{{ $item->id }}" class="modal" style="display: none; z-index:999;">
-              <div class="modal-content">
-                <button class="close" style="float: right; text-align: end;"
-                  onclick="closeModal2('#shareModal-{{ $item->id }}')">&times;</button>
-                <div class="align-items-center gap-3 justify-content-center py-3" style="position: relative;">
-                  <p class="fs-2 mb-0 text-center fw-bold">Bagikan ke:</p>
-                  <div class="d-flex gap-2 align-items-center justify-content-center mt-2">
-                    <span class="share-container share-buttons d-flex gap-3 ms-2" style="z-index:1;">
-                      <a href="https://www.facebook.com/sharer/sharer.php?u={{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
-                        target="_blank" class="social-buttons">
-                        <i class="fa-brands fa-square-facebook" style="color: #1c3879;font-size:4rem"></i>
-                      </a>
-                      <a href="https://twitter.com/intent/tweet?url={{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}&text={{ $item->title }}"
-                        target="_blank" class="social-buttons">
-                        <i class="fa-brands fa-square-x-twitter" style="color: #1c3879;font-size:4rem"></i>
-                      </a>
-                      <a href="https://t.me/share/url?url={{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}&text={{ $item->title }}"
-                        target="_blank" class="social-buttons">
-                        <i class="fa-brands fa-telegram" style="color: #1c3879;font-size:4rem"></i>
-                      </a>
-                      <a href="https://api.whatsapp.com/send?text={{ $item->title . ' ' . route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}"
-                        target="_blank" class="social-buttons">
-                        <i class="fa-brands fa-whatsapp" style="color: #1c3879;font-size:4rem"></i>
-                      </a>
-                    </span>
+                  <div class="product-cart-btn">
+                    <a href="{{ route('store.product.detail', ['store' => $item->userStore->username, 'product' => $item->slug]) }}" class="product-btn">
+                      Lihat produk
+                    </a>
                   </div>
-                </div>
+                </article>
               </div>
-            </div>
-          @endforeach
+            @endforeach
+          </div>
+        </div>
+      </div>
+    </section>
         </div>
       </div>
     </section>
@@ -536,102 +326,21 @@
 
 @push('script')
   <script src="{{ asset('additional-assets/swiper-11/swiper-element.min.js') }}"></script>
-
-  <script src="{{ asset('additional-assets/isotope/isotope.js') }}"></script>
 @endpush
 
 @push('js')
   <script>
-    function openModal(modal) {
-      $(modal).show();
-    }
-
-    function closeModal(modal) {
-      $(modal).hide();
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('.openShareModal').forEach(function (btn) {
-        btn.onclick = function () {
-          var productId = btn.getAttribute('data-id');
-          var modal = document.getElementById('shareModal-' + productId);
-          modal.style.display = 'flex';
-        }
-      });
-
-      document.querySelectorAll('.close').forEach(function (span) {
-        span.onclick = function () {
-          var modal = span.closest('.modal');
-          modal.style.display = 'none';
-        }
-      });
-
-      window.onclick = function (event) {
-        document.querySelectorAll('.modal').forEach(function (modal) {
-          if (event.target == modal) {
-            modal.style.display = 'none';
-          }
-        });
-      }
-    });
-  </script>
-  <script>
-    var $grid = $('.grid').isotope({
-      itemSelector: '.grid-item',
-      percentPosition: true,
-      masonry: {
-        columnWidth: '.grid-sizer'
-      }
-    });
-    $('.filter').click(function () {
-      var filterValue = $(this).data('filter');
-      filterValue = filterValue;
-      $grid.isotope({
-        filter: filterValue
-      });
-    });
-  </script>
-  <script>
-    const swiperEl = document.querySelector('swiper-container[slides-per-view="4"]');
-
-    const swiperParams = {
-      slidesPerView: 1,
-      breakpoints: {
-        320: {
-          slidesPerView: 2,
-          spaceBetween: 10
-        },
-        480: {
-          slidesPerView: 3,
-          spaceBetween: 20
-        },
-        640: {
-          slidesPerView: 4,
-          spaceBetween: 30
-        }
-      }
-    };
-
-    Object.assign(swiperEl, swiperParams);
-
-    swiperEl.initialize();
-  </script>
-  <script>
     function parseCustomTags(input) {
-      // Pattern untuk menangkap warna hex (6 atau 8 digit), rgb(), dan rgba()
       const pattern =
         /<#([a-fA-F0-9]{6,8}|rgb\(\d{1,3},\s?\d{1,3},\s?\d{1,3}\)|rgba\(\d{1,3},\s?\d{1,3},\s?\d{1,3},\s?0?\.?\d+\))>(.*?)<\/#\1>/g;
 
       const output = input.replace(pattern, (match, p1, p2) => {
-        // Memeriksa format warna dan menyiapkan style
         const style = p1.startsWith("rgb") ? `color: ${p1};` : `color: #${p1};`;
         return `<span style="${style}">${p2}</span>`;
       });
 
       return output;
     }
-
-
 
     const heroTitle = $(".hero-title");
     heroTitle.each(async function (index, element) {

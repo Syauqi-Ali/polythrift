@@ -105,6 +105,7 @@
             --poly-ink: #242a36;
             --poly-muted: #687080;
             --poly-line: #ece8df;
+            --poly-soft: #f3f0e8;
         }
 
         .admin-dashboard .dashboard-heading {
@@ -112,7 +113,12 @@
             align-items: flex-end;
             justify-content: space-between;
             gap: 1rem;
+            padding: 1.5rem 1.75rem;
             margin-bottom: 1.5rem;
+            border: 1px solid var(--poly-line);
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 .25rem 1rem rgba(35, 44, 64, .03);
         }
 
         .admin-dashboard .dashboard-kicker {
@@ -126,6 +132,7 @@
 
         .admin-dashboard h1,
         .admin-dashboard h2 {
+            font-family: 'Jost', sans-serif;
             color: var(--poly-blue);
             font-weight: 700;
         }
@@ -133,9 +140,14 @@
         .admin-dashboard .dashboard-card {
             height: 100%;
             border: 1px solid var(--poly-line);
-            border-radius: .9rem;
+            border-radius: 1rem;
             background: #fff;
             box-shadow: 0 .35rem 1.2rem rgba(35, 44, 64, .04);
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .admin-dashboard .dashboard-card:hover {
+            border-color: #cbd4e4;
         }
 
         .admin-dashboard .dashboard-card .card-body {
@@ -143,17 +155,25 @@
         }
 
         .admin-dashboard .dashboard-stat-label {
-            margin: 0 0 .45rem;
+            margin: 0 0 .35rem;
             color: var(--poly-muted);
-            font-size: .875rem;
+            font-size: .85rem;
+            font-weight: 500;
         }
 
         .admin-dashboard .dashboard-stat-value {
             margin: 0;
+            font-family: 'Jost', sans-serif;
             color: var(--poly-blue);
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             font-weight: 700;
             line-height: 1.2;
+        }
+
+        .admin-dashboard .dashboard-stat-note {
+            margin: .45rem 0 0;
+            color: var(--poly-muted);
+            font-size: .8rem;
         }
 
         .admin-dashboard .dashboard-icon {
@@ -163,16 +183,29 @@
             flex: 0 0 2.75rem;
             place-items: center;
             border-radius: .75rem;
-            background: #f3f0e8;
+            background: var(--poly-soft);
             color: var(--poly-gold);
             font-size: 1.35rem;
+        }
+
+        .admin-dashboard .dashboard-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: .25rem .65rem;
+            border-radius: 2rem;
+            background: var(--poly-soft);
+            color: #71644e;
+            font-size: .75rem;
+            font-weight: 600;
         }
 
         .admin-dashboard .table thead th {
             color: var(--poly-muted);
             font-size: .75rem;
             font-weight: 600;
+            letter-spacing: .04em;
             text-transform: uppercase;
+            border-bottom: 1px solid var(--poly-line);
         }
 
         .admin-dashboard .table thead {
@@ -181,10 +214,13 @@
 
         .admin-dashboard .table td {
             vertical-align: middle;
+            border-color: var(--poly-line);
         }
 
         .admin-dashboard .nav-pills .nav-link {
+            border-radius: .6rem;
             color: var(--poly-blue);
+            font-weight: 600;
         }
 
         .admin-dashboard .nav-pills .nav-link.active {
@@ -193,11 +229,30 @@
         }
 
         .admin-dashboard .nav-pills .nav-link:not(.active):hover {
-            background: #f3f0e8;
+            background: var(--poly-soft);
             color: var(--poly-gold);
         }
 
-        @media (max-width: 575.98px) {
+        .admin-dashboard .badge-status {
+            display: inline-flex;
+            align-items: center;
+            padding: .35em .65em;
+            font-size: .75rem;
+            font-weight: 600;
+            border-radius: .375rem;
+        }
+
+        .admin-dashboard .badge-status-paid {
+            background-color: rgba(40, 199, 111, .12);
+            color: #28c76f;
+        }
+
+        .admin-dashboard .badge-status-unpaid {
+            background-color: rgba(255, 159, 67, .12);
+            color: #ff9f43;
+        }
+
+        @media (max-width: 767.98px) {
             .admin-dashboard .dashboard-heading {
                 align-items: flex-start;
                 flex-direction: column;

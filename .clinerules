@@ -1,0 +1,11 @@
+# Aturan Arsitektur Proyek Kantin Multi-Tenant (Modular Monolith)
+- Selalu jawab dalam Bahasa Indonesia yang jelas dan teknis.
+- DILARANG menambahkan baris Co-authored-by atau atribusi AI apa pun pada commit Git.
+- ARSITEKTUR MODULAR MONOLITH: Hormati batas antar-modul. Jangan melakukan query langsung ke tabel/model milik modul lain jika sudah tersedia Service, Action, Contract/Interface, atau Event antar-modul.
+- MULTI-TENANT & 3 ROLE (Admin, Toko, Buyer):
+  1. Setiap query data operasional Toko WAJIB terisolasi berdasarkan tenant/toko aktif (jangan pernah membocorkan data lintas toko).
+  2. Pastikan setiap route dan aksi terlindungi middleware/policy sesuai role (Admin, Toko, Buyer).
+- SISTEM KOMISI: Jangan mengubah rumus, persentase, atau alur pencatatan komisi yang sudah ada tanpa izin eksplisit. Gunakan tipe data presisi (decimal/integer rupiah) untuk perhitungan uang/komisi.
+- PROSEDUR WAJIB SEBELUM CODING:
+  1. Selalu baca struktur modul terkait (Routes, Controller/Livewire, Service/Action, Model, Migration, View) terlebih dahulu.
+  2. DILARANG mengubah file migration lama yang sudah dijalankan atau merombak struktur folder modul yang sudah jadi.
