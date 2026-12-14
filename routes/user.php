@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\Payment\TransactionController as PaymentTransactionController;
 use App\Http\Controllers\User\CartController;
 use App\Http\Controllers\User\CheckoutController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\User\DashboardUserController;
 use App\Http\Controllers\User\DetailProductController;
 use App\Http\Controllers\User\HistoryController;
@@ -17,6 +19,10 @@ use App\Http\Middleware\NotSellerMiddleware;
 
 Route::prefix('user')->middleware(['auth', 'role:user'])->name('user.')->group(function () {
     Route::middleware([NotSellerMiddleware::class])->group(function () {
+        Route::get('/home', [UserHomeController::class, 'index'])->name('userhome');
+        Route::get('/notification', [NotificationController::class, 'index'])->name('notification.index');
+        Route::get('/wishlist', [FavoriteController::class, 'index'])->name('wishlist');
+        Route::get('/cart', [CartController::class, 'index'])->name('cart');
         Route::post('transaction/store', [PaymentTransactionController::class, 'store'])->name('transaction.store');
         Route::get('transaction/{reference}', [PaymentTransactionController::class, 'show'])->name('transaction.show');
         // Route::get('/', [DashboardUserController::class, 'dashboard'])->name('userhome');

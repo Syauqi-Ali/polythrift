@@ -2,45 +2,41 @@
 
 namespace App\Models;
 
-use App\Helpers\UrlHelper;
-use App\Models\UserAddress;
 use App\Enums\UserLevelEnum;
-use App\Traits\VerifyEmailTrait;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
-use Illuminate\Notifications\Notifiable;
-use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
- * User Model Data
+ * User Model Data.
  *
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property string|null $username
- * @property string $email
- * @property string $password
- * @property \Illuminate\Support\Carbon|null $email_verified_at
- * @property string|null $remember_token
- * @property string $name
- * @property string|null $phone
- * @property string|null $avatar
- * @property string|null $pbirth
- * @property string|null $dbirth
- * @property string|null $nic
- * @property string|null $nic_photo
- * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
- * @property-read int|null $notifications_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
- * @property-read int|null $permissions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role> $roles
- * @property-read int|null $roles_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
- * @property-read int|null $tokens_count
+ * @property int                                                                                                           $id
+ * @property \Illuminate\Support\Carbon|null                                                                               $created_at
+ * @property \Illuminate\Support\Carbon|null                                                                               $updated_at
+ * @property string|null                                                                                                   $username
+ * @property string                                                                                                        $email
+ * @property string                                                                                                        $password
+ * @property \Illuminate\Support\Carbon|null                                                                               $email_verified_at
+ * @property string|null                                                                                                   $remember_token
+ * @property string                                                                                                        $name
+ * @property string|null                                                                                                   $phone
+ * @property string|null                                                                                                   $avatar
+ * @property string|null                                                                                                   $pbirth
+ * @property string|null                                                                                                   $dbirth
+ * @property string|null                                                                                                   $nic
+ * @property string|null                                                                                                   $nic_photo
+ * @property \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
+ * @property int|null                                                                                                      $notifications_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission>                           $permissions
+ * @property int|null                                                                                                      $permissions_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>                                 $roles
+ * @property int|null                                                                                                      $roles_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken>                           $tokens
+ * @property int|null                                                                                                      $tokens_count
+ *
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder|User newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|User newQuery()
@@ -66,8 +62,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @method static \Illuminate\Database\Eloquent\Builder|User withoutRole($roles, $guard = null)
  * @mixin \Eloquent
  */
-class User extends Authenticatable implements MustVerifyEmail {
-    use HasApiTokens, HasFactory, HasRoles;
+class User extends Authenticatable implements MustVerifyEmail
+{
+    use HasApiTokens;
+    use HasFactory;
+    use HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -106,22 +105,25 @@ class User extends Authenticatable implements MustVerifyEmail {
     ];
 
     /**
-     * Get user role instance
+     * Get user role instance.
      *
      * @return UserLevelEnum
      */
-    public function getUserRoleInstance() {
+    public function getUserRoleInstance()
+    {
         $roles = $this->getRoleNames();
         $roleName = !empty($roles) && isset($roles[0]) ? $roles[0] : null;
+
         return $roleName ? UserLevelEnum::from($roleName) : UserLevelEnum::USER;
     }
 
     /**
-     * Getting user status
+     * Getting user status.
      *
      * @return array
      */
-    public function getUserStatusInstance() {
+    public function getUserStatusInstance()
+    {
         $label = ['Aktif', 'Nonaktif'];
         $color = ['success', 'danger'];
 
@@ -132,11 +134,22 @@ class User extends Authenticatable implements MustVerifyEmail {
     }
 
     /**
-     * Getting user store
+     * Getting user store.
      *
      * @return HasOne
      */
-    public function store() {
+    public function store()
+    {
         return $this->hasOne(UserStore::class);
+    }
+
+    public function getAvatar(): string
+    {
+        if ($this->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->avatar)) {
+            return asset('storage/'.$this->avatar);
+        }
+
+        // fallback: avatar inisial nama
+        return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&background=random';
     }
 }

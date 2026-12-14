@@ -46,9 +46,9 @@
         };
 
         const routes = {
-          cart: "{{ route('header.cart') }}",
-          notification: "{{ route('header.notification') }}",
-          wishlist: "{{ route('header.wishlist') }}"
+          cart: "{{ route('user.cart') }}",
+          notification: "{{ route('user.notification.index') }}",
+          wishlist: "{{ route('user.wishlist') }}"
         };
 
         return {
