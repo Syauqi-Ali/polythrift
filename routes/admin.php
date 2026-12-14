@@ -22,8 +22,10 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
   Route::resource('product-category', AdminProductCategoryController::class);
   Route::resource('user', AdminUserController::class);
   Route::resource('event', AdminEventController::class);
-  Route::resource('produk', AdminProductController::class);
-  Route::resource('store', AdminStoreController::class);
+  Route::get('produk', [AdminProductController::class, 'index'])->name('produk.index');
+Route::put('produk/{produk}', [AdminProductController::class, 'update'])->name('produk.update');
+  Route::get('store', [AdminStoreController::class, 'index'])->name('store.index');
+Route::put('store/{store}', [AdminStoreController::class, 'update'])->name('store.update');
   Route::resource('transaction', AdminTransactionController::class);
   Route::resource('income', AdminIncomeController::class);
   Route::resource('withdraw', AdminWithdrawController::class);

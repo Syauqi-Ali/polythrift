@@ -3,7 +3,7 @@
     $text = $isProduct ? $isProduct->title : 'Undefined';
 @endphp
 
-@extends('layouts.home')
+@extends('landing.layouts.index')
 
 @section('title', 'Detail Product')
 
@@ -283,6 +283,7 @@
                                                 </div>
                                             </div>
                                         @endforeach
+                                        @endif
                                 </div>
                             </div>
                         </div>
@@ -295,7 +296,7 @@
                                     <h5>{{ $isProduct->title }}</h5>
                                 </a> --}}
                                 <div class="price">
-                                    <span class="new-price fs-1" style="z-index:1">@currency($isProduct->price)</span>
+                                    <span class="new-price fs-1" style="z-index:1">Rp{{ number_format($isProduct->price, 0, ',', '.') }}</span>
                                 </div>
                                 <hr>
                                 <div class="row product-details">
@@ -306,8 +307,7 @@
                                         <p class="fs-2 text-grey">Warna</p>
                                     </div>
                                     <div class="col-9 py-2 my-2" style="z-index:1">
-                                        <p class="fs-2 inner-text">:
-                                            {{ implode(', ', $isProduct->categories->pluck('title')->toArray()) }}</p>
+                                        <p class="fs-2 inner-text">: {{ $isProduct->brand?->title ?? '-' }}</p>
                                         <p class="fs-2 inner-text">: {{ $isProduct->brand->title }}</p>
                                         <p class="fs-2 inner-text">: {{ $isProduct->size }}</p>
                                         <p class="fs-2 inner-text">: {{ $isProduct->color }}</p>
@@ -674,7 +674,6 @@
 @endsection
 
 @push('script')
-    <script src="{{ asset('additional-assets/jquery-3.7.1/jquery.min.js') }}"></script>
     <script src="{{ asset('js/share.js') }}"></script>
     <script>
         function onUpdateWishlist() {

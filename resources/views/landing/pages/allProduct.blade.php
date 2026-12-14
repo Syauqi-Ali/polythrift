@@ -1,4 +1,4 @@
-@extends('layouts.home')
+@extends('landing.layouts.index')
 
 @section('title', 'Product')
 
@@ -267,6 +267,9 @@
       }, 750);
 
       initPriceSlider();
+      if ($('#price-slider').length === 0) {
+        updateFilters();
+      }
 
       $('input:checkbox').on('change', updateFilters);
       searchInput.keyup(searchPage);

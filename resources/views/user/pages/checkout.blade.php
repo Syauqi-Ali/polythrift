@@ -450,7 +450,7 @@
             <button class="close-modal mx-5">&times;</button>
             <h5 class="fw-bold" style="text-align: center">Tambahkan Alamat</h5>
             <div class="mx-5">
-                <form action="{{ route('user.address.store', auth()->user()->id) }}" method="POST">
+                <form action="{{ route('user.address.store') }}" method="POST">
                     @csrf
                     <div class="account-inner-form">
                         <div class="review-form-name mb-2">
@@ -483,7 +483,7 @@
                 <h5 class="mb-5" style="text-align: center">Ubah Alamat</h5>
                 <div class="mx-5">
                     <form
-                        action="{{ route('user.address.edit', ['user' => auth()->user()->id, 'address' => $address->id]) }}"
+                        action="{{ route('user.address.edit', $address->id) }}"
                         method="POST">
                         @csrf @method('PUT')
                         <div class="account-inner-form">

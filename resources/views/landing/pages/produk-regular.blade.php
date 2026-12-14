@@ -1,4 +1,4 @@
-@extends('layouts.home')
+@extends('landing.layouts.index')
 
 @section('title', 'Product')
 
@@ -265,6 +265,9 @@
       };
 
       initPriceSlider();
+      if ($('#price-slider').length === 0) {
+        updateFilters();
+      }
 
       $('input:checkbox[name="categories[]"], input:checkbox[name="brands[]"], input:checkbox[name="colors[]"], input:checkbox[name="sizes[]"]')
         .on('change', updateFilters);

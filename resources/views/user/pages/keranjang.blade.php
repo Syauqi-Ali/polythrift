@@ -1,11 +1,11 @@
-@extends('layouts.home')
+@extends('landing.layouts.index')
 
 @section('style')
     <style>
         .table-row .table-wrapper .wrapper {
             display: flex;
             flex-direction: row;
-            align-items: center;
+            align-products: center;
             justify-content: flex-start;
             gap: 2rem;
             width: 90rem;
@@ -23,9 +23,9 @@
                             <tr class="table-row ticket-row"
                                 style="border: 1px solid #e6d5d593; background-color: #ffffff; width:100%;">
                                 <th class="table-wrapper wrapper-product"
-                                    style="display: flex; align-items: center; padding-top: 25px;">
+                                    style="display: flex; align-products: center; padding-top: 25px;">
                                     <div class="form-check"
-                                        style="display: flex; align-items: center; width: 100%; margin-right: -1.6rem;">
+                                        style="display: flex; align-products: center; width: 100%; margin-right: -1.6rem;">
                                         <p style="flex: 0 0 5rem; text-align: left; margin-right: 2 rem;">#</p>
                                         <p style="flex: 1 0 46.7rem; text-align: left; margin-left: 2 rem;">Produk</p>
                                         <p style="flex: 1 0 35rem;">Kategori</p>
@@ -44,9 +44,9 @@
                                 <!-- Header Toko -->
                                 <tr class="table-row ticket-row store-header"
                                     style="border: 1px solid #e6d5d593; background-color: #ffffff; width:100%;">
-                                    <td class="table-wrapper wrapper-product" style="display: flex; align-items: center;">
+                                    <td class="table-wrapper wrapper-product" style="display: flex; align-products: center;">
                                         <div class="form-check"
-                                            style="display: flex; align-items: center; margin-left: 1rem;">
+                                            style="display: flex; align-products: center; margin-left: 1rem;">
                                             <input class="form-check-input storeselectall" type="checkbox" value=""
                                                 id="storeselectall" data-store="{{ $storeItem['store']->id }}"
                                                 style="border-color: #215791; margin-right: 6rem;">
@@ -61,12 +61,12 @@
                                 <!-- Form Produk -->
                                 <form action="{{ route('user.checkout.process') }}" id="products-form" method="post">
                                     @csrf
-                                    @forelse ($storeItem['cartItems'] as $item)
+                                    @forelse (collect($storeItem)->first(fn ($v) => is_iterable($v)) ?? [] as $item)
                                         <tr class="table-row ticket-row product-list"
                                             style="border: 1px solid #e6d5d593; width: 100%;">
                                             <td class="table-wrapper wrapper-product">
                                                 <div class="wrapper"
-                                                    style="display: flex; align-items: center; width: 100%; padding: 10px;">
+                                                    style="display: flex; align-products: center; width: 100%; padding: 10px;">
                                                     <div class="form-check" style="margin-right: 1rem; flex: 0 0 3rem;">
                                                         <input class="form-check-input" type="checkbox" name="product_id[]"
                                                             value="{{ $item->product_id }}" id="product-{{ $item->id }}"
@@ -80,7 +80,7 @@
                                                             alt="img" style="width: 100%;">
                                                     </div>
                                                     <div class="wrapper-content"
-                                                        style="flex: 1 0 20rem; display: flex; align-items: center;">
+                                                        style="flex: 1 0 20rem; display: flex; align-products: center;">
                                                         <h5 class="heading"
                                                             style="font-size: 18px; white-space: normal; overflow: hidden; text-overflow: ellipsis; margin-right: 2rem;"
                                                             data-route="{{ route('store.product.detail', ['store' => $item->product->userStore->username, 'product' => $item->product->slug]) }}">
@@ -88,13 +88,13 @@
                                                         </h5>
                                                     </div>
                                                     <div
-                                                        style="flex: 1 0 15rem; display: flex; align-items: center; margin-right: 2rem;">
+                                                        style="flex: 1 0 15rem; display: flex; align-products: center; margin-right: 2rem;">
                                                         <p class="inner-text">
                                                             {{ implode(', ', array_column($item->product->categories->toArray(), 'title')) }}
                                                         </p>
                                                     </div>
                                                     <div
-                                                        style="flex: 1 0 10rem; display: flex; align-items: center; margin-right: 2rem;">
+                                                        style="flex: 1 0 10rem; display: flex; align-products: center; margin-right: 2rem;">
                                                         <p>Rp {{ number_format($item->product->price, 0, ',', '.') }}</p>
                                                     </div>
                                                     <div style="flex: 0 0 5rem;">
@@ -113,7 +113,7 @@
                                         </tr>
                                     @endforelse
                                 </form>
-                                @foreach ($storeItem['cartItems'] as $item)
+                               @forelse (collect($storeItem)->first(fn ($v) => is_iterable($v)) ?? [] as $item)
                                     <form action="{{ route('deletecart', $item->id) }}" method="post"
                                         id="deleteform-{{ $item->id }}">
                                         @csrf
@@ -124,8 +124,8 @@
                                 <tr class="table-row ticket-row" style="border:none; background-color: #ffffff;">
                                     <td class="cart-section wishlist-section" style="padding:2rem;">
                                         <div class="wrapper-content"
-                                            style="display: flex; align-items: center; text-align: center; justify-content: center; flex-grow: 1; margin: 0 auto;">
-                                            <div class="col-lg-12 d-flex flex-column align-items-center">
+                                            style="display: flex; align-products: center; text-align: center; justify-content: center; flex-grow: 1; margin: 0 auto;">
+                                            <div class="col-lg-12 d-flex flex-column align-products-center">
                                                 <img src="{{ asset('asset-thrift/datakosong.png') }}" alt="kosong" style="width: 150px; height: 150px;">
                                                 <h5 class="text-center" style="color: #000000">Upss..</h5>
                                                 <p class="text-center" style="color: #000000">Maaf, anda masih belum
@@ -139,9 +139,9 @@
                             <!-- Total -->
                             <tr class="table-row ticket-row"
                                 style="border: 1px solid #e6d5d593; background-color: #ffffff; width:100%;">
-                                <td style="display: flex; justify-content: flex-end; align-items: center;">
+                                <td style="display: flex; justify-content: flex-end; align-products: center;">
                                     <div class="wrapper-content me-5"
-                                        style="display: flex; justify-content: flex-end; align-items: center;">
+                                        style="display: flex; justify-content: flex-end; align-products: center;">
                                         <p style="margin-right: 1rem;" class="total-product">Total 0 produk :</p>
                                         <p>
                                         <h6 style="font-size: 18px; font-weight: bold; color: red;" class="total-price">Rp 0

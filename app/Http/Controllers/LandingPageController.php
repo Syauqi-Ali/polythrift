@@ -141,11 +141,11 @@ class LandingPageController
             return view('landing.pages.components.product-regular', compact('products'))->render();
         }
 
-        $products = $products->paginate(24);
-        $brands = Brand::all();
+                $brands = Brand::all();
         $categories = ProductCategory::all();
+        $productCategories = $categories;
 
-        return view('landing.pages.produk-regular', compact('products', 'brands', 'categories', 'colors', 'sizes'));
+        return view('landing.pages.produk-regular', compact('products', 'brands', 'categories', 'productCategories', 'colors', 'sizes'));
     }
 
     public function productSearch(Request $request) {
@@ -217,7 +217,8 @@ class LandingPageController
         }
         $brands = Brand::all();
         $categories = ProductCategory::all();
+        $productCategories = $categories;
 
-        return view('landing.pages.allProduct', compact('products', 'brands', 'categories', 'colors', 'sizes', 'maxPrice', 'search'));
+        return view('landing.pages.allProduct', compact('products', 'brands', 'categories', 'productCategories', 'colors', 'sizes', 'maxPrice', 'search'));
     }
 }

@@ -1,0 +1,105 @@
+=== MISSING ROUTES ===
+Array
+(
+    [home] => Array
+        (
+            [0] => resources/views/components/layout.blade.php
+            [1] => app/Http/Controllers/DashboardController.php
+        )
+
+    [dashboard] => Array
+        (
+            [0] => resources/views/components/layout.blade.php
+        )
+
+    [seller.home] => Array
+        (
+            [0] => resources/views/landing/layouts/partials/navbar/login-links.blade.php
+        )
+
+    [seller.notification.index] => Array
+        (
+            [0] => resources/views/landing/layouts/partials/navbar/notifyseller-links.blade.php
+            [1] => resources/views/landing/layouts/partials/navbar/notifyseller-links.blade.php
+        )
+
+    [destroyProduct.destroy] => Array
+        (
+            [0] => resources/views/landing/pages/components/wishlist-product.blade.php
+        )
+
+    [product.detail] => Array
+        (
+            [0] => resources/views/user/pages/detailproduct.blade.php
+        )
+
+    [user.order.update] => Array
+        (
+            [0] => resources/views/user/pages/filter.blade.php
+            [1] => resources/views/user/pages/user.blade.php
+        )
+
+    [user.ulasan] => Array
+        (
+            [0] => resources/views/user/pages/history.blade.php
+        )
+
+    [admin.notification.readAll] => Array
+        (
+            [0] => resources/views/user/pages/notification.blade.php
+        )
+
+    [admin.notification.show] => Array
+        (
+            [0] => resources/views/user/pages/notification.blade.php
+        )
+
+    [user.order] => Array
+        (
+            [0] => resources/views/user/pages/order.blade.php
+        )
+
+    [user.profile.update] => Array
+        (
+            [0] => resources/views/user/pages/profil.blade.php
+        )
+
+    [user.register-seller.submit] => Array
+        (
+            [0] => resources/views/user/pages/registstore.blade.php
+        )
+
+    [user.update-password.update] => Array
+        (
+            [0] => resources/views/user/pages/update-password.blade.php
+        )
+
+    [store.dashboard] => Array
+        (
+            [0] => app/Http/Controllers/DashboardController.php
+        )
+
+    [product_category] => Array
+        (
+            [0] => app/Http/Requests/UpdateProductCategoryRequest.php
+        )
+
+    [admin.products.index] => Array
+        (
+            [0] => app/Modules/Admin/Http/Controllers/AdminProductController.php
+            [1] => app/Modules/Admin/Http/Controllers/AdminProductController.php
+            [2] => app/Modules/Admin/Http/Controllers/AdminProductController.php
+        )
+
+    [admin.users.index] => Array
+        (
+            [0] => app/Modules/Admin/Http/Controllers/AdminUserController.php
+            [1] => app/Modules/Admin/Http/Controllers/AdminUserController.php
+            [2] => app/Modules/Admin/Http/Controllers/AdminUserController.php
+        )
+
+)
+
+=== DEFINED ROUTES CHECK ===
+Total defined named routes: 141
+Total unique called routes: 66
