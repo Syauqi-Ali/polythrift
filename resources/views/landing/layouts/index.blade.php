@@ -55,7 +55,7 @@
 
       .submitLoading {
         pointer-events: none !important;
-        filter: brightness(0.5) !important;
+        /* filter: brightness(0.5) !important; */
       }
     </style>
 

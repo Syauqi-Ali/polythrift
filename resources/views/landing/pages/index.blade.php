@@ -271,9 +271,6 @@
         </div>
       </div>
     </section>
-        </div>
-      </div>
-    </section>
 
     <div class="custom-shape-divider-bottom-1720697255">
       <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">

@@ -4,7 +4,7 @@ namespace App\Modules\Payments\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminFee;
-use App\Models\cart;
+use App\Models\Cart;
 use App\Models\Favorite;
 use App\Models\Order;
 use App\Models\Product;
