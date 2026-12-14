@@ -1,25 +1,39 @@
-@extends('landing.layouts.index')
+@extends('layouts.home')
 
-@section('title', 'Produk')
+@section('title', 'Product')
 
-@include('landing.pages.components.catalog-styles')
+@push('style')
+  <style>
+    .modal-content {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+      width: 50rem;
+      left: 50%;
+      transform: translate(-50%, 150%);
+    }
+
+    .modal-content .modal-header {
+      border: unset;
+    }
+  </style>
+@endpush
 
 @section('content')
-  @include('landing.pages.components.catalog-header')
-  <section class="catalog-page">
+  <section class="product product-sidebar footer-padding">
     <div class="container">
-      <div class="row g-4 align-items-start">
+      <div class="row g-5">
         @include('landing.pages.components.filter')
         <div class="col-lg-9">
-          <div class="catalog-toolbar">
-            <div>
-              <p class="catalog-label">KOLEKSI TERPILIH</p>
-              <h2>Produk preloved untukmu</h2>
-            </div>
-            <p class="catalog-result">Menampilkan <span id="total">0</span> produk</p>
-          </div>
           <div class="product-sidebar-section">
-            <div class="row g-4" id="product-container">
+            <div class="row g-5" id="product-container">
+              <div class="col-lg-12">
+                <div class="product-sorting-section" style="padding-bottom: unset; margin-bottom: unset">
+                  <div class="result">
+                    <p>Menampilkan <span id="total"></span> hasil
+                    </p>
+                  </div>
+                </div>
+              </div>
               @include('landing.pages.components.loader')
             </div>
           </div>
@@ -27,6 +41,9 @@
       </div>
     </div>
   </section>
+
+  <div class="d-none">
+  </div>
 
   @if (session('success'))
     <div class="alert alert-success">
@@ -250,8 +267,6 @@
       }, 750);
 
       initPriceSlider();
-      page = 1;
-      loadPage();
 
       $('input:checkbox').on('change', updateFilters);
       searchInput.keyup(searchPage);

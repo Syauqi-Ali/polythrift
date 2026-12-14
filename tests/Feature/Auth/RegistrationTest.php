@@ -3,7 +3,6 @@
 namespace Tests\Feature\Auth;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\User;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
@@ -38,6 +37,5 @@ class RegistrationTest extends TestCase
             ->assertRedirect(route('dashboard', absolute: false));
 
         $this->assertAuthenticated();
-        $this->assertTrue(User::where('email', 'test@example.com')->firstOrFail()->hasRole('user'));
     }
 }

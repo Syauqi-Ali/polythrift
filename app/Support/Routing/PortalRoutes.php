@@ -40,7 +40,7 @@ final class PortalRoutes
      */
     public static function admin(Closure|string $routes): void
     {
-        Route::middleware(['web', 'auth', 'verified', 'role:admin|Super Admin'])
+        Route::middleware(['web', 'auth', 'verified', 'role:admin'])
             ->prefix('admin')
             ->name('admin.')
             ->group($routes);

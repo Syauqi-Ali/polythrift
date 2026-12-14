@@ -1,25 +1,73 @@
-@extends('landing.layouts.index')
+@extends('layouts.home')
 
-@section('title', 'Produk')
+@section('title', 'Product')
 
-@include('landing.pages.components.catalog-styles')
+@push('style')
+  <style>
+    .submitLoading {
+      pointer-events: none !important;
+      filter: brightness(0.5);
+    }
+  </style>
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 100%;
+      max-width: 60rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+@endpush
 
 @section('content')
-  @include('landing.pages.components.catalog-header')
-  <section class="catalog-page">
+  <section class="product product-sidebar footer-padding">
     <div class="container">
-      <div class="row g-4 align-items-start">
+      <div class="row g-5">
         @include('landing.pages.components.filter')
         <div class="col-lg-9">
-          <div class="catalog-toolbar">
-            <div>
-              <p class="catalog-label">KOLEKSI TERPILIH</p>
-              <h2>Produk preloved untukmu</h2>
-            </div>
-            <p class="catalog-result">Menampilkan <span id="total">0</span> produk</p>
-          </div>
           <div class="product-sidebar-section">
-            <div class="row g-4" id="product-container">
+            <div class="row g-5" id="product-container">
+              <div class="col-lg-12">
+                <div class="product-sorting-section" style="padding-bottom: unset; margin-bottom: unset">
+                  <div class="result">
+                    <p>Menampilkan <span id="total"></span> hasil </p>
+                  </div>
+                </div>
+              </div>
               @include('landing.pages.components.loader')
             </div>
           </div>
@@ -217,8 +265,6 @@
       };
 
       initPriceSlider();
-      page = 1;
-      loadPage();
 
       $('input:checkbox[name="categories[]"], input:checkbox[name="brands[]"], input:checkbox[name="colors[]"], input:checkbox[name="sizes[]"]')
         .on('change', updateFilters);
