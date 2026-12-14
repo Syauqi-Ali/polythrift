@@ -1,4 +1,4 @@
-@extends('layouts.home')
+@extends('landing.layouts.index')
 
 @section('title', 'Product')
 @section('style')
