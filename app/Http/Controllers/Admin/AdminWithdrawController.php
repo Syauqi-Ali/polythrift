@@ -4,11 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\WithdrawalStatusEnum;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Withdrawal;
-use App\Notifications\CustomMessageNotification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class AdminWithdrawController extends Controller {
     /**

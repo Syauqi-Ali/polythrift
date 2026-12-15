@@ -22,45 +22,6 @@ class AdminAboutUsController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    // public function create() {
-    //     // $aboutUs = AboutUs::first();
-
-    //     return redirect()->route('admin.about.index');
-    // }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    // public function store(StoreAboutRequest $request) {
-    //     $gambar = $request->file('image');
-    //     $path_gambar = Storage::disk('public')->put('about', $gambar);
-
-    //     AboutUs::create([
-    //         'title' => $request->title,
-    //         'description' => $request->description,
-    //         'image' => $path_gambar,
-    //     ]);
-
-
-    //     if ($request->ajax()) {
-    //         return response("Sukses menambah data");
-    //     } else {
-    //         return redirect()->back()->with('success', 'About Us berhasil ditambahkan');
-    //     }
-    // }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    // public function edit(AboutUs $aboutUs) {
-    //     $aboutUs = AboutUs::first();
-
-    //     return view('admin.pages.about', compact('aboutUs'));
-    // }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateAboutRequest $request, AboutUs $about)
