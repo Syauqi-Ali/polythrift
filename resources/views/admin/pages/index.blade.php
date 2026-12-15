@@ -321,8 +321,8 @@
                         pointHoverBackgroundColor: 'rgba(25, 56, 121, 1)',
                         pointHoverBorderColor: '#fff',
                         pointHoverBorderWidth: 2,
-                        fill: false, // Tidak mengisi area di bawah garis
-                        tension: 0.1 // Garis lurus
+                        fill: false,
+                        tension: 0.1
                     },
                     {
                         label: 'Penghasilan Bersih per Hari',
