@@ -32,6 +32,7 @@ class BrandController extends Controller
         }
 
         $brand = Brand::create($data);
+
         return $brand->toResource();
     }
 
@@ -76,6 +77,7 @@ class BrandController extends Controller
         }
 
         $brand->delete();
+
         return response()->noContent();
     }
 }

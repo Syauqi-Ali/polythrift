@@ -35,6 +35,7 @@ class UserController extends Controller
         }
 
         $user = User::create($data);
+
         return $user->toResource();
     }
 
@@ -86,6 +87,7 @@ class UserController extends Controller
         }
 
         $user->delete();
+
         return response()->noContent();
     }
 }

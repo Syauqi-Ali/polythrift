@@ -32,6 +32,7 @@ class ProductController extends Controller
         }
 
         $product = Product::create($data);
+
         return $product->toResource();
     }
 
@@ -76,6 +77,7 @@ class ProductController extends Controller
         }
 
         $product->delete();
+
         return response()->noContent();
     }
 }

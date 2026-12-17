@@ -32,6 +32,7 @@ class EventController extends Controller
         }
 
         $event = Event::create($data);
+
         return $event->toResource();
     }
 
@@ -76,6 +77,7 @@ class EventController extends Controller
         }
 
         $event->delete();
+
         return response()->noContent();
     }
 }
