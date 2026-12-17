@@ -86,35 +86,3 @@
         </div>
     </div>
 @endsection
-
-@push('script')
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // Get the modal element
-        var addressModal = document.getElementById("addressModal");
-
-        // Get the button that opens the modal
-        var openAddressModalBtn = document.querySelector(".openModalAddress");
-
-        // Get the close button for address modal
-        var addressCloseBtn = addressModal.querySelector(".close-modal");
-
-        // When the user clicks the button, open the address modal
-        openAddressModalBtn.onclick = function() {
-            addressModal.style.display = "block";
-        }
-
-        // When the user clicks on close button in address modal, close the address modal
-        addressCloseBtn.onclick = function() {
-            addressModal.style.display = "none";
-        }
-
-        // When the user clicks anywhere outside of the modal, close the address modal
-        window.onclick = function(event) {
-            if (event.target == addressModal) {
-                addressModal.style.display = "none";
-            }
-        }
-    });
-</script>
-@endpush

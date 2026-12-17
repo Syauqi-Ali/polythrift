@@ -6,7 +6,9 @@ use App\Http\Controllers\User\CartController;
 use App\Http\Controllers\User\CheckoutController;
 use App\Http\Controllers\User\UserAddressController;
 use App\Http\Controllers\User\UserHomeController;
+use App\Http\Controllers\User\UserPanelController;
 use App\Http\Middleware\NotSellerMiddleware;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')->middleware(['auth', 'role:user'])->name('user.')->group(function () {
     Route::middleware([NotSellerMiddleware::class])->group(function () {
@@ -20,6 +22,19 @@ Route::prefix('user')->middleware(['auth', 'role:user'])->name('user.')->group(f
         Route::controller(CheckoutController::class)->prefix('/checkout')->group(function () {
             Route::get('/', 'index')->name('checkout');
             Route::post('process', 'processCheckout')->name('checkout.process');
+        });
+
+        // Menu panel user (sidebar)
+        Route::controller(UserPanelController::class)->group(function () {
+            Route::get('profile', 'profile')->name('profile');
+            Route::post('profile/{user}', 'profileUpdate')->name('profile.update');
+            Route::get('location', 'location')->name('location');
+            Route::get('order', 'order')->name('order');
+            Route::post('order/{transactionOrder}', 'orderUpdate')->name('order.update');
+            Route::get('history', 'history')->name('history.index');
+            Route::post('ulasan', 'ulasan')->name('ulasan');
+            Route::get('update-password', 'passwordIndex')->name('update-password.index');
+            Route::post('update-password', 'passwordUpdate')->name('update-password.update');
         });
 
         // Address Management Routes

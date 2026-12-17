@@ -124,7 +124,7 @@
                         tabindex="0" data-aos="fade-up">
                         <div  id="orderproduk" class="cart-section">
                             {{-- @include('user.filter', ['transactions' => $transaction]) --}}
-                            @include('user.filter', ['orders' => $orders])
+                            @include('user.pages.filter', ['orders' => $orders])
                         </div>
                     </div>
                 </div>

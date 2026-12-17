@@ -1,0 +1,1 @@
+@extends('landing.layouts.index')

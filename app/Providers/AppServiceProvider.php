@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Providers;
-
+use App\Models\ProductCategory;
+use Illuminate\Support\Facades\View;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -24,9 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::before(function ($user, $ability) {
-            return $user->hasRole('Super Admin') ? true : null;
-        });
+        View::composer('landing.layouts.partials.*', function ($view) {
+    $view->with('productCategories', ProductCategory::all());
+});
     }
 
     /**
