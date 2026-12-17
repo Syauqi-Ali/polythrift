@@ -4,8 +4,8 @@
       "id": "1794862904136slg7",
       "tabKind": "request",
       "name": "New Request",
-      "method": "GET",
-      "url": "",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/auth/login",
       "params": [],
       "headers": [
         {
@@ -20,7 +20,8 @@
         }
       ],
       "body": {
-        "type": "none"
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"password\"\n}"
       },
       "auth": {
         "type": "none"
@@ -31,7 +32,122 @@
       "testScript": "",
       "testRules": [],
       "setVariables": [],
-      "activeTab": "headers",
+      "activeTab": "body",
+      "sourceRequestId": null,
+      "sourceCollectionId": null,
+      "sourceFolderPath": null,
+      "sourceScope": "local",
+      "proxyId": null,
+      "certificateConfig": null,
+      "inheritCertificate": false,
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "access-control-allow-origin": "*",
+          "cache-control": "no-cache, private",
+          "connection": "close",
+          "content-type": "application/json",
+          "date": "Thu, 17 Dec 2026 00:56:07 GMT",
+          "host": "localhost:8000",
+          "x-powered-by": "PHP/8.5.13"
+        },
+        "body": "{\"token\":\"1|6L1GGYls4G5ssgHjkzJKJm7wXtSpVoFlzaXDL2kPe04ae224\",\"user\":{\"id\":1,\"name\":\"Super Admin\",\"username\":\"tkerluke\",\"email\":\"admin@gmail.com\",\"email_verified_at\":\"2026-11-19T13:22:19.000000Z\",\"last_login\":null,\"two_factor_secret\":null,\"two_factor_recovery_codes\":null,\"two_factor_confirmed_at\":null,\"phone\":null,\"avatar\":null,\"nic\":null,\"nic_photo\":null,\"banned\":0,\"created_at\":\"2026-11-19T13:22:20.000000Z\",\"updated_at\":\"2026-11-19T13:22:20.000000Z\"}}",
+        "time": 1084,
+        "size": 456,
+        "actualRequest": {
+          "method": "POST",
+          "url": "http://localhost:8000/api/v1/auth/login",
+          "headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "body": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"password\"\n}",
+          "protocol": "HTTP/1.1",
+          "certificateNames": "System Trust Store"
+        },
+        "cookies": [],
+        "timingPhases": [
+          {
+            "name": "Environment",
+            "duration": 1
+          },
+          {
+            "name": "Auth",
+            "duration": 0
+          },
+          {
+            "name": "HTTP Request",
+            "duration": 1084
+          },
+          {
+            "name": "Post-processing",
+            "duration": 0
+          }
+        ]
+      },
+      "error": null,
+      "loading": false,
+      "wsConnected": false,
+      "wsUrl": null,
+      "wsMessages": [],
+      "groupId": null,
+      "mcpDescription": "",
+      "mcpInputSchema": "",
+      "collectionId": null,
+      "folderId": null,
+      "folderPath": null,
+      "editorScope": "local",
+      "grpcConnected": false,
+      "grpcStreaming": false,
+      "responseTab": "body"
+    },
+    {
+      "id": "17974689804146obl",
+      "tabKind": "request",
+      "name": "New Request",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/brand",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "type": "form-data",
+        "formDataFiles": [
+          {
+            "key": "logo",
+            "value": "edlink class.png",
+            "enabled": true,
+            "fieldType": "file",
+            "filePath": "/home/sialee/Downloads/edlink class.png",
+            "fileName": "edlink class.png"
+          },
+          {
+            "key": "title",
+            "value": "tests",
+            "enabled": true,
+            "fieldType": "text"
+          }
+        ]
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": {
+          "token": "1|6L1GGYls4G5ssgHjkzJKJm7wXtSpVoFlzaXDL2kPe04ae224"
+        }
+      },
+      "inheritAuth": true,
+      "inheritScripts": false,
+      "preRequestScript": "",
+      "testScript": "",
+      "testRules": [],
+      "setVariables": [],
+      "activeTab": "body",
       "responseTab": "body",
       "sourceRequestId": null,
       "sourceCollectionId": null,
@@ -40,7 +156,52 @@
       "proxyId": null,
       "certificateConfig": null,
       "inheritCertificate": false,
-      "response": null,
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "headers": {
+          "access-control-allow-origin": "*",
+          "cache-control": "no-cache, private",
+          "connection": "close",
+          "content-type": "application/json",
+          "date": "Thu, 17 Dec 2026 01:39:53 GMT",
+          "host": "localhost:8000",
+          "x-powered-by": "PHP/8.5.13"
+        },
+        "body": "{\"data\":{\"id\":15,\"title\":\"tests\",\"logo\":\"brand-logo\\/cs8b3LrJqTQIlYOvfmrlaApNClWfKB72HqWCQNq7.png\"}}",
+        "time": 195,
+        "size": 100,
+        "actualRequest": {
+          "method": "POST",
+          "url": "http://localhost:8000/api/v1/brand",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer 1|6L1GGYls4G5ssgHjkzJKJm7wXtSpVoFlzaXDL2kPe04ae224"
+          },
+          "body": "[form-data]",
+          "protocol": "HTTP/1.1",
+          "certificateNames": "System Trust Store"
+        },
+        "cookies": [],
+        "timingPhases": [
+          {
+            "name": "Environment",
+            "duration": 0
+          },
+          {
+            "name": "Auth",
+            "duration": 0
+          },
+          {
+            "name": "HTTP Request",
+            "duration": 195
+          },
+          {
+            "name": "Post-processing",
+            "duration": 0
+          }
+        ]
+      },
       "error": null,
       "loading": false,
       "wsConnected": false,
@@ -60,7 +221,7 @@
     }
   ],
   "groups": [],
-  "activeTabId": "1794862904136slg7",
+  "activeTabId": "17974689804146obl",
   "currentView": "requests",
   "sidebarTab": "collections",
   "sidebarCollapsed": true,

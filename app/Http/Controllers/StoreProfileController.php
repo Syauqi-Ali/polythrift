@@ -27,8 +27,10 @@ class StoreProfileController extends Controller
         $reviews = Ulasan::whereHas('product', function ($query) use ($store) {
             $query->where('store_id', $store->id);
         })->get();
+        $productCategories = ProductCategory::all();
 
-        return view('store.index', compact('store', 'isProduct', 'time', 'reviews'));
+        return view('store.index', compact('store', 'isProduct', 'time', 'reviews',
+            'productCategories'));
     }
 
     public function productDetail(UserStore $store, string $slug)
