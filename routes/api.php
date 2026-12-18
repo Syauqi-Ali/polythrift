@@ -22,7 +22,7 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum,web', 'role:admin'])->group(function () {
         Route::resource('/brand', BrandController::class);
         Route::resource('/event', EventController::class);
-        Route::resource('/user', UserController::class);
+        Route::apiresource('/user', UserController::class);
         Route::resource('/product', ProductController::class);
     });
 });

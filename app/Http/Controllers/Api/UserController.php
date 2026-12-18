@@ -27,7 +27,7 @@ class UserController extends Controller
             'nic_photo' => ['sometimes', 'nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
-        $data = $request->only('name', 'username', 'email', 'phone', 'avatar', 'nic', 'nic_photo', 'banned');
+        $data = $request->only('name', 'username', 'email', 'phone', 'avatar', 'password', 'nic', 'nic_photo', 'banned');
         foreach (['avatar' => 'avatars', 'nic_photo' => 'nic-photos'] as $field => $directory) {
             if ($request->hasFile($field)) {
                 $data[$field] = $request->file($field)->store($directory, 'public');
